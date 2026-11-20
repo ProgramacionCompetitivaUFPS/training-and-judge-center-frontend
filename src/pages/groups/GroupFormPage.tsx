@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { Textarea } from '@/components/ui/Textarea'
 import { Card, CardContent } from '@/components/ui/Card'
+import { FormSection } from '@/components/patterns/FormSection'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { SearchSelect } from '@/components/ui/SearchSelect'
 import {
@@ -319,29 +320,5 @@ export function GroupFormPage() {
         </div>
       </form>
     </AppLayout>
-  )
-}
-
-// === Sub-components ===
-
-interface FormSectionProps {
-  icon: ReactNode
-  title: string
-  children: ReactNode
-}
-
-function FormSection({ icon, title, children }: FormSectionProps) {
-  return (
-    <Card>
-      <CardContent className="pt-6">
-        <div className="flex items-center gap-3 mb-6">
-          <div className="w-9 h-9 rounded-lg bg-brand-primary-muted flex items-center justify-center text-brand-primary">
-            {icon}
-          </div>
-          <h3 className="text-lg font-bold text-neutral-text-primary">{title}</h3>
-        </div>
-        {children}
-      </CardContent>
-    </Card>
   )
 }

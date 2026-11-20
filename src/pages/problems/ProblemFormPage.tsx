@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { FileText, Info, Timer, Tags, Settings, Upload, Plus, Trash2, Languages, HelpCircle } from 'lucide-react'
 import { AppLayout } from '@/components/layout'
 import { Button, Input, Card, CardContent, UploadProgressBar } from '@/components/ui'
+import { FormSection } from '@/components/patterns/FormSection'
 import { Textarea } from '@/components/ui/Textarea'
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/Select'
 import { Skeleton } from '@/components/ui/Skeleton'
@@ -15,7 +16,7 @@ import { createProblemSchema, updateProblemSchema, type CreateProblemFormData, t
 import { getErrorMessage, ERROR_MESSAGES } from '@/lib/errorMessages'
 import { ApiClientError } from '@/lib/errors'
 import type { ProblemDetail, LanguageOverride } from '@/types/problem'
-import { useState, useRef, type ReactNode } from 'react'
+import { useState, useRef } from 'react'
 import { PROGRAMMING_LANGUAGES, PROBLEM_SOURCE_FILE_EXTENSIONS, DEFAULT_PROBLEM_TIME_LIMIT_MS, DEFAULT_PROBLEM_MEMORY_LIMIT_MB, DEFAULT_PROBLEM_STATEMENT_MARKDOWN } from '@/lib/constants'
 import { exceedsZipStructureCheckSize, exceedsUploadSizeLimit } from '@/lib/zipPeek'
 import { reviewProblemPackage, buildPackageTemplate, PACKAGE_LIMITS, type PackageReview } from '@/lib/problemPackage'
@@ -156,30 +157,6 @@ export function ProblemFormPage() {
         />
       )}
     </AppLayout>
-  )
-}
-
-// === Section wrapper with icon ===
-
-interface FormSectionProps {
-  icon: ReactNode
-  title: string
-  children: ReactNode
-}
-
-function FormSection({ icon, title, children }: FormSectionProps) {
-  return (
-    <Card>
-      <CardContent className="pt-6">
-        <div className="flex items-center gap-3 mb-6">
-          <div className="w-9 h-9 rounded-lg bg-brand-primary-muted flex items-center justify-center text-brand-primary">
-            {icon}
-          </div>
-          <h3 className="text-lg font-bold text-neutral-text-primary">{title}</h3>
-        </div>
-        {children}
-      </CardContent>
-    </Card>
   )
 }
 
