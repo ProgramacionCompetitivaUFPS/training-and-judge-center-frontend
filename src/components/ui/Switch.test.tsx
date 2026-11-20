@@ -44,6 +44,26 @@ describe('Switch', () => {
     expect(onCheckedChange).not.toHaveBeenCalled()
   })
 
+  it('no permite pisar el cambio de estado con un onClick ajeno', async () => {
+    const user = userEvent.setup()
+    const onCheckedChange = vi.fn()
+    const onClick = vi.fn()
+    render(
+      <Switch
+        checked={false}
+        onCheckedChange={onCheckedChange}
+        aria-label="Activar"
+        // @ts-expect-error onClick está excluido de las props a propósito
+        onClick={onClick}
+      />,
+    )
+
+    await user.click(screen.getByRole('switch', { name: 'Activar' }))
+
+    expect(onCheckedChange).toHaveBeenCalledWith(true)
+    expect(onClick).not.toHaveBeenCalled()
+  })
+
   it('se nombra con aria-label', () => {
     render(<Switch checked={false} onCheckedChange={vi.fn()} aria-label="Activar" />)
 

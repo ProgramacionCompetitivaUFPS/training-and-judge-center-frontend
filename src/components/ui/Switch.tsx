@@ -2,14 +2,16 @@ import * as React from 'react'
 import { cn } from '@/lib/utils'
 
 export interface SwitchProps
-  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onChange' | 'role' | 'type'> {
+  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onChange' | 'onClick' | 'role' | 'type'> {
   checked: boolean
   onCheckedChange: (checked: boolean) => void
 }
 
 const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
   ({ checked, onCheckedChange, className, ...props }, ref) => (
+    // `props` va primero: nada que llegue de afuera puede pisar el comportamiento del interruptor.
     <button
+      {...props}
       ref={ref}
       type="button"
       role="switch"
@@ -20,7 +22,6 @@ const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
         checked ? 'bg-brand-primary' : 'bg-neutral-text-muted',
         className
       )}
-      {...props}
     >
       <span
         aria-hidden="true"
