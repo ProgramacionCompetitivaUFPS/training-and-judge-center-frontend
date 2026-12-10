@@ -20,9 +20,9 @@ export function useAutoRevealField(savedMinutes: number | null | undefined): Aut
   useEffect(() => {
     const draft = draftRef.current
     if (!draft) return
-    setValue('autoRevealMode', draft.mode, { shouldDirty: true })
-    setValue('autoRevealDelay', draft.delay, { shouldDirty: true })
-  }, [savedMinutes, setValue])
+    if (draft.mode !== mode) setValue('autoRevealMode', draft.mode, { shouldDirty: true })
+    if (draft.delay !== delay) setValue('autoRevealDelay', draft.delay, { shouldDirty: true })
+  }, [savedMinutes, mode, delay, setValue])
 
   const setMode = (next: AutoRevealMode) => {
     draftRef.current = autoRevealDraftOf(savedMinutes, next, delay)

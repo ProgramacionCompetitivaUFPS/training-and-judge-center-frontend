@@ -60,6 +60,19 @@ describe('useAutoRevealField', () => {
     expect(result.current.delay).toBe(20)
   })
 
+  it('reaplica el borrador aunque el formulario se recargue después de recibir los datos nuevos', async () => {
+    const { result, rerender, holder } = setup(30)
+    await act(async () => { result.current.setDelay(45) })
+
+    rerender({ saved: null })
+    await act(async () => {
+      holder.form?.setValue('autoRevealMode', 'manual')
+      holder.form?.setValue('autoRevealDelay', undefined)
+    })
+
+    expect(result.current.delay).toBe(45)
+  })
+
   it('no reaplica nada si la usuaria dejó lo guardado sin cambios', async () => {
     const { result, rerender, holder } = setup(30)
     await act(async () => { result.current.setMode('delay') })
