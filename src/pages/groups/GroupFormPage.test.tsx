@@ -315,3 +315,14 @@ describe('GroupFormPage — editar', () => {
     expect(await screen.findByText('GROUP_DETAIL_SENTINEL')).toBeInTheDocument()
   })
 })
+
+describe('GroupFormPage — etiquetas', () => {
+  beforeEach(() => setAccessToken('mock-jwt-token-luisadmin'))
+  afterEach(() => clearAccessToken())
+
+  it('nombra los buscadores de líderes y miembros', async () => {
+    renderCreate()
+
+    expect(await screen.findAllByRole('textbox', { name: 'O busca y agrega uno' })).toHaveLength(2)
+  })
+})

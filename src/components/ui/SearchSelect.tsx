@@ -4,6 +4,7 @@ import { Input } from './Input'
 import { cn } from '@/lib/utils'
 
 interface SearchSelectProps<T> {
+  id?: string
   query: string
   onQueryChange: (value: string) => void
   results: T[]
@@ -25,6 +26,7 @@ interface SearchSelectProps<T> {
 /** A text input with a debounced-results dropdown underneath. The caller owns debouncing the
  * query and fetching `results` — this component only handles the open/close/selection UI. */
 export function SearchSelect<T>({
+  id,
   query,
   onQueryChange,
   results,
@@ -50,6 +52,7 @@ export function SearchSelect<T>({
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-text-muted" />
         <Input
           ref={inputRef}
+          id={id}
           placeholder={placeholder}
           disabled={disabled}
           className="pl-9"

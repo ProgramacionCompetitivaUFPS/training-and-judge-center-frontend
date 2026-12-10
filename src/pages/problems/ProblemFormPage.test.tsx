@@ -255,3 +255,26 @@ describe('ProblemFormPage importación de ZIP', () => {
     })
   })
 })
+
+describe('ProblemFormPage overrides por lenguaje', () => {
+  beforeEach(() => setAccessToken('mock-jwt-token-luisadmin'))
+  afterEach(() => clearAccessToken())
+
+  it('al quitar un override conserva los valores de los demás', async () => {
+    const user = userEvent.setup()
+    renderCreate()
+    const add = await screen.findByRole('button', { name: 'Agregar override' })
+    await user.click(add)
+    await user.click(add)
+    const [firstTime, secondTime] = screen.getAllByLabelText('Tiempo (ms)')
+    await user.type(firstTime, '1000')
+    await user.type(secondTime, '2000')
+    await user.type(screen.getAllByLabelText('Memoria (MiB)')[1], '512')
+
+    await user.click(screen.getByRole('button', { name: 'Quitar override 1' }))
+
+    expect(screen.getByLabelText('Tiempo (ms)')).toHaveValue(2000)
+    expect(screen.getByLabelText('Memoria (MiB)')).toHaveValue(512)
+    expect(screen.getAllByRole('combobox', { name: 'Lenguaje' })).toHaveLength(1)
+  })
+})

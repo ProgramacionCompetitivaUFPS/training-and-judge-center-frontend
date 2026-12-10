@@ -16,7 +16,7 @@ import { createProblemSchema, updateProblemSchema, type CreateProblemFormData, t
 import { getErrorMessage, ERROR_MESSAGES } from '@/lib/errorMessages'
 import { ApiClientError } from '@/lib/errors'
 import type { ProblemDetail, LanguageOverride } from '@/types/problem'
-import { useState, useRef } from 'react'
+import { useState, useRef, useId } from 'react'
 import { PROGRAMMING_LANGUAGES, PROBLEM_SOURCE_FILE_EXTENSIONS, DEFAULT_PROBLEM_TIME_LIMIT_MS, DEFAULT_PROBLEM_MEMORY_LIMIT_MB, DEFAULT_PROBLEM_STATEMENT_MARKDOWN } from '@/lib/constants'
 import { exceedsZipStructureCheckSize, exceedsUploadSizeLimit } from '@/lib/zipPeek'
 import { reviewProblemPackage, buildPackageTemplate, PACKAGE_LIMITS, type PackageReview } from '@/lib/problemPackage'
@@ -81,7 +81,7 @@ export function ProblemFormPage() {
 
   const breadcrumbs = [
     { label: 'Problemas', href: '/problems' },
-    ...(isEditing ? [{ label: existingProblem?.title || slug!, href: `/problems/${slug}` }, { label: 'Editar' }] : [{ label: 'Crear problema' }]),
+    ...(isEditing ? [{ label: existingProblem?.title || slug, href: `/problems/${slug}` }, { label: 'Editar' }] : [{ label: 'Crear problema' }]),
   ]
 
   return (
@@ -93,7 +93,7 @@ export function ProblemFormPage() {
             const tags = data.tags ? data.tags.split(',').map((t) => t.trim()).filter(Boolean) : []
             const languageOverrides = data.languageOverrides?.filter((lo) => lo.language) || []
             updateMutation.mutate(
-              { slug: slug!, data: { ...data, tags, languageOverrides } },
+              { slug, data: { ...data, tags, languageOverrides } },
               {
                 onSuccess: () => {
                   toast({ variant: 'success', title: 'Problema actualizado' })
@@ -172,16 +172,20 @@ interface LanguageOverridesEditorProps {
   onChange: (overrides: LanguageOverride[]) => void
 }
 
-function LanguageOverridesEditor({ value, onChange }: LanguageOverridesEditorProps) {
+function LanguageOverridesEditor({ value, onChange }: Readonly<LanguageOverridesEditorProps>) {
   const usedLanguages = value.map((lo) => lo.language)
+  const fieldId = useId()
+  const [rowIds, setRowIds] = useState(() => value.map((_, index) => index))
 
   function addOverride() {
     const available = PROGRAMMING_LANGUAGES.find((l) => !usedLanguages.includes(l.value))
     if (!available) return
+    setRowIds((ids) => [...ids, Math.max(-1, ...ids) + 1])
     onChange([...value, { language: available.value }])
   }
 
   function removeOverride(index: number) {
+    setRowIds((ids) => ids.filter((_, i) => i !== index))
     onChange(value.filter((_, i) => i !== index))
   }
 
@@ -194,11 +198,11 @@ function LanguageOverridesEditor({ value, onChange }: LanguageOverridesEditorPro
   return (
     <div className="space-y-3">
       {value.map((lo, idx) => (
-        <div key={idx} className="flex items-end gap-3 p-3 bg-neutral-surface rounded-lg">
+        <div key={rowIds[idx]} className="flex items-end gap-3 p-3 bg-neutral-surface rounded-lg">
           <div className="flex-1">
-            <label className="block text-xs text-neutral-text-muted mb-1">Lenguaje</label>
+            <label htmlFor={`${fieldId}-language-${idx}`} className="block text-xs text-neutral-text-muted mb-1">Lenguaje</label>
             <Select value={lo.language} onValueChange={(v) => updateOverride(idx, 'language', v)}>
-              <SelectTrigger aria-label="Lenguaje" className="w-full">
+              <SelectTrigger id={`${fieldId}-language-${idx}`} aria-label="Lenguaje" className="w-full">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -211,8 +215,9 @@ function LanguageOverridesEditor({ value, onChange }: LanguageOverridesEditorPro
             </Select>
           </div>
           <div className="w-32">
-            <label className="block text-xs text-neutral-text-muted mb-1">Tiempo (ms)</label>
+            <label htmlFor={`${fieldId}-time-${idx}`} className="block text-xs text-neutral-text-muted mb-1">Tiempo (ms)</label>
             <Input
+              id={`${fieldId}-time-${idx}`}
               type="number"
               placeholder="—"
               value={lo.timeLimit ?? ''}
@@ -220,15 +225,16 @@ function LanguageOverridesEditor({ value, onChange }: LanguageOverridesEditorPro
             />
           </div>
           <div className="w-32">
-            <label className="block text-xs text-neutral-text-muted mb-1">Memoria (MiB)</label>
+            <label htmlFor={`${fieldId}-memory-${idx}`} className="block text-xs text-neutral-text-muted mb-1">Memoria (MiB)</label>
             <Input
+              id={`${fieldId}-memory-${idx}`}
               type="number"
               placeholder="—"
               value={lo.memoryLimit ?? ''}
               onChange={(e) => updateOverride(idx, 'memoryLimit', e.target.value ? Number(e.target.value) : undefined)}
             />
           </div>
-          <Button type="button" variant="ghost" size="sm" onClick={() => removeOverride(idx)}>
+          <Button type="button" variant="ghost" size="sm" aria-label={`Quitar override ${idx + 1}`} onClick={() => removeOverride(idx)}>
             <Trash2 className="h-4 w-4 text-status-error" />
           </Button>
         </div>
@@ -258,7 +264,7 @@ interface CreateFormProps {
   onImportReset: () => void
 }
 
-function CreateForm({ onSubmit, onImport, isSubmitting, isImporting, onCancel, uploadProgress, onImportReset }: CreateFormProps) {
+function CreateForm({ onSubmit, onImport, isSubmitting, isImporting, onCancel, uploadProgress, onImportReset }: Readonly<CreateFormProps>) {
   const { register, handleSubmit, formState: { errors }, control, setValue, getValues, trigger } = useForm<CreateProblemFormData>({
     resolver: zodResolver(createProblemSchema),
     defaultValues: {
@@ -489,7 +495,7 @@ interface EditFormProps {
   onCancel: () => void
 }
 
-function EditForm({ problem, onSubmit, isSubmitting, onCancel }: EditFormProps) {
+function EditForm({ problem, onSubmit, isSubmitting, onCancel }: Readonly<EditFormProps>) {
   const { register, handleSubmit, formState: { errors }, setValue, control } = useForm<UpdateProblemFormData>({
     resolver: zodResolver(updateProblemSchema),
     defaultValues: {
@@ -525,7 +531,7 @@ function EditForm({ problem, onSubmit, isSubmitting, onCancel }: EditFormProps) 
           <FormSection icon={<Info className="h-4 w-4" />} title="Información básica">
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-neutral-text-primary mb-1">Slug</label>
+                <p className="block text-sm font-medium text-neutral-text-primary mb-1">Slug</p>
                 <div className="font-mono text-sm text-neutral-text-muted bg-neutral-surface px-3 py-2 rounded-md">{problem.slug}</div>
                 <p className="text-xs text-neutral-text-muted mt-1">El slug no se puede cambiar</p>
               </div>
@@ -567,9 +573,9 @@ function EditForm({ problem, onSubmit, isSubmitting, onCancel }: EditFormProps) 
                 isLoading={isLoadingTags}
               />
               <div>
-                <label className="block text-sm font-medium text-neutral-text-primary mb-1">Accesibilidad</label>
+                <label htmlFor="problem-accessibility" className="block text-sm font-medium text-neutral-text-primary mb-1">Accesibilidad</label>
                 <Select value={accessibility} onValueChange={(v) => setValue('accessibility', v as 'PUBLIC' | 'PRIVATE')}>
-                  <SelectTrigger aria-label="Accesibilidad del problema" className="w-full">
+                  <SelectTrigger id="problem-accessibility" aria-label="Accesibilidad del problema" className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>

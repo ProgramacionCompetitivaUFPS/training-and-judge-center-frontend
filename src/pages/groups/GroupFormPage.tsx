@@ -176,7 +176,7 @@ export function GroupFormPage() {
             <FormSection icon={<Eye className="h-4 w-4" />} title="Visibilidad y acceso">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm font-medium mb-1 block">Visibilidad</label>
+                  <label htmlFor="group-visibility" className="text-sm font-medium mb-1 block">Visibilidad</label>
                   <Select
                     value={visibility}
                     onValueChange={(v) => {
@@ -186,7 +186,7 @@ export function GroupFormPage() {
                       }
                     }}
                   >
-                    <SelectTrigger aria-label="Visibilidad"><SelectValue /></SelectTrigger>
+                    <SelectTrigger id="group-visibility" aria-label="Visibilidad"><SelectValue /></SelectTrigger>
                     <SelectContent>
                       <SelectItem value="VISIBLE">Visible</SelectItem>
                       <SelectItem value="NOT_VISIBLE">No visible</SelectItem>
@@ -195,13 +195,13 @@ export function GroupFormPage() {
                   {errors.visibility && <p className="text-sm text-status-error mt-1">{errors.visibility.message}</p>}
                 </div>
                 <div>
-                  <label className="text-sm font-medium mb-1 block">Política de ingreso</label>
+                  <label htmlFor="group-join-policy" className="text-sm font-medium mb-1 block">Política de ingreso</label>
                   <Select
                     value={joinPolicy}
                     onValueChange={(v) => setValue('joinPolicy', v as GroupJoinPolicy, { shouldValidate: true })}
                     disabled={visibility === 'NOT_VISIBLE'}
                   >
-                    <SelectTrigger aria-label="Política de ingreso"><SelectValue /></SelectTrigger>
+                    <SelectTrigger id="group-join-policy" aria-label="Política de ingreso"><SelectValue /></SelectTrigger>
                     <SelectContent>
                       <SelectItem value="OPEN">Abierto</SelectItem>
                       <SelectItem value="REQUEST">Solicitud</SelectItem>
@@ -228,8 +228,9 @@ export function GroupFormPage() {
                     />
                     <p className="text-xs text-neutral-text-muted mt-1">Solo coaches o admins pueden ser líderes</p>
                     <div className="mt-2">
-                      <label className="text-xs text-neutral-text-muted mb-1 block">O busca y agrega uno</label>
+                      <label htmlFor="lead-search" className="text-xs text-neutral-text-muted mb-1 block">O busca y agrega uno</label>
                       <SearchSelect
+                        id="lead-search"
                         query={leadSearchQuery}
                         onQueryChange={setLeadSearchQuery}
                         results={leadSearchData?.users ?? []}
@@ -255,8 +256,9 @@ export function GroupFormPage() {
                       placeholder="student_alice, student_bob"
                     />
                     <div className="mt-2">
-                      <label className="text-xs text-neutral-text-muted mb-1 block">O busca y agrega uno</label>
+                      <label htmlFor="member-search" className="text-xs text-neutral-text-muted mb-1 block">O busca y agrega uno</label>
                       <SearchSelect
+                        id="member-search"
                         query={memberSearchQuery}
                         onQueryChange={setMemberSearchQuery}
                         results={memberSearchData?.users ?? []}
