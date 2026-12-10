@@ -62,7 +62,6 @@ describe('useAutoRevealField', () => {
 
   it('no reaplica nada si la usuaria dejó lo guardado sin cambios', async () => {
     const { result, rerender, holder } = setup(30)
-    // Vuelve al valor guardado: el borrador queda en null y la recarga no debe pisar el formulario.
     await act(async () => { result.current.setMode('delay') })
     await act(async () => { result.current.setDelay(30) })
     await act(async () => { holder.form?.setValue('autoRevealMode', 'manual') })

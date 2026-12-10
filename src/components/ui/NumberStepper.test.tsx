@@ -5,7 +5,6 @@ import { useState } from 'react'
 
 import { NumberStepper } from './NumberStepper'
 
-// Un input controlado con valor fijo no acumula teclas: este harness conserva el valor.
 function Harness({ initial, spy }: { initial: number | undefined; spy: (n: number | undefined) => void }) {
   const [value, setValue] = useState<number | undefined>(initial)
   return (

@@ -8,7 +8,6 @@ interface FormSectionProps {
   children: ReactNode
 }
 
-/** Tarjeta de sección de formulario con icono, título y descripción opcional. */
 export function FormSection({ icon, title, description, children }: FormSectionProps) {
   return (
     <Card>

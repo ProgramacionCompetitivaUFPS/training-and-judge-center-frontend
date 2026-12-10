@@ -1,13 +1,11 @@
 import { createElement, type ReactElement, type ReactNode } from 'react'
 import { FormProvider, useForm, type UseFormReturn } from 'react-hook-form'
 
-// FormProvider se tipa con sus props reales para poder pasarle children por createElement.
 const Provider = FormProvider as (props: UseFormReturn<CreateContestFormData> & { children: ReactNode }) => ReactElement
 import { render, type RenderResult } from '@testing-library/react'
 import { CONTEST_FORM_DEFAULTS } from '@/lib/contestForm'
 import type { CreateContestFormData } from '@/lib/schemas/contest'
 
-/** Guarda la instancia del formulario para que el test la inspeccione. */
 export interface ContestFormHolder {
   form?: UseFormReturn<CreateContestFormData>
 }
@@ -18,7 +16,6 @@ interface HostProps {
   children: ReactNode
 }
 
-/** Componente de prueba: crea el formulario, lo entrega a `onForm` y lo expone con FormProvider. */
 function ContestFormHost({ defaultValues, onForm, children }: HostProps) {
   const form = useForm<CreateContestFormData>({
     defaultValues: { ...CONTEST_FORM_DEFAULTS, ...defaultValues },
@@ -27,7 +24,6 @@ function ContestFormHost({ defaultValues, onForm, children }: HostProps) {
   return createElement(Provider, { ...form, children })
 }
 
-/** Renderiza un componente dentro de un FormProvider con los valores por defecto del formulario de competencias. */
 export function renderWithContestForm(
   ui: ReactElement,
   defaultValues?: Partial<CreateContestFormData>,
@@ -49,7 +45,6 @@ export function renderWithContestForm(
   }
 }
 
-/** Wrapper para renderHook: envuelve el hook en un FormProvider y expone el formulario en `holder`. */
 export function contestFormWrapper(
   defaultValues?: Partial<CreateContestFormData>,
   holder: ContestFormHolder = {},

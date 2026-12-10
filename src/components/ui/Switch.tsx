@@ -9,7 +9,6 @@ export interface SwitchProps
 
 const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
   ({ checked, onCheckedChange, className, ...props }, ref) => (
-    // `props` va primero: nada que llegue de afuera puede pisar el comportamiento del interruptor.
     <button
       {...props}
       ref={ref}

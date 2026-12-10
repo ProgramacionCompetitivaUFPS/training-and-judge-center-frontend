@@ -11,11 +11,6 @@ export interface AutoRevealFieldState {
   setDelay: (delay: number | undefined) => void
 }
 
-/**
- * Modo y espera del revelado automático, dentro del FormProvider de la competencia.
- * El revelado se trata como una unidad: se guarda el borrador de la usuaria y se reaplica tras cada recarga,
- * porque `keepDirtyValues` conserva campo a campo y el modo y la espera podrían quedar desalineados.
- */
 export function useAutoRevealField(savedMinutes: number | null | undefined): AutoRevealFieldState {
   const { control, setValue, formState: { errors } } = useFormContext<CreateContestFormData>()
   const mode = useWatch({ control, name: 'autoRevealMode' }) ?? 'manual'

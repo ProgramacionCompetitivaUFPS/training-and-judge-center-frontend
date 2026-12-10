@@ -1,11 +1,9 @@
 import type { ContestSchedule } from './contestSchedule'
 
-/** Cola fija que se muestra tras el fin cuando el revelado es manual. */
 export const MANUAL_TAIL_MINUTES = 45
 
 export type SegmentKind = 'live' | 'frozen' | 'pending' | 'open'
 
-/** Tramo de la barra; `minutes` determina su ancho. */
 export interface TimelineSegment {
   kind: SegmentKind
   minutes: number
@@ -15,7 +13,6 @@ export type MarkerKey = 'start' | 'freeze' | 'end' | 'endAndReveal' | 'reveal' |
 
 export type MarkerAnchor = 'start' | 'center' | 'end'
 
-/** Marca sobre la barra; `percent` es su posición horizontal. */
 export interface TimelineMarker {
   key: MarkerKey
   minutes: number
@@ -38,7 +35,6 @@ function anchorOf(percent: number): MarkerAnchor {
   return 'center'
 }
 
-/** Segmentos y marcadores de la línea de tiempo; `nowMinutes` solo se marca dentro de la duración. */
 export function buildTimelineGeometry(schedule: ContestSchedule, nowMinutes?: number): TimelineGeometry {
   const { durationMinutes: duration, freezeStartMinutes: freezeStart, revealKind, revealAtMinutes } = schedule
   const tail = revealKind === 'auto' && revealAtMinutes !== null

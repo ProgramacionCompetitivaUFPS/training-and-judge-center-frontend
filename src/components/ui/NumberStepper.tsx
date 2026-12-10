@@ -14,7 +14,6 @@ export interface NumberStepperProps {
 const STEPPER_BUTTON =
   'w-11 text-lg leading-none text-neutral-text-primary transition-colors hover:bg-brand-primary-muted hover:text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-primary disabled:cursor-not-allowed disabled:opacity-50'
 
-/** Input numérico con botones «−» y «+» para ajustar en pasos fijos. */
 export function NumberStepper({
   label,
   value,

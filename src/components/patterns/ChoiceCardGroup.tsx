@@ -8,20 +8,16 @@ export interface ChoiceOption<T extends string> {
 }
 
 interface ChoiceCardGroupProps<T extends string> {
-  /** aria-label del radiogroup */
   legend: string
-  /** name de los radios */
   name: string
   value: T
   options: readonly ChoiceOption<T>[]
   onChange: (value: T) => void
   layout?: 'row' | 'stack'
   disabled?: boolean
-  /** Contenido extra dentro de la tarjeta seleccionada. */
   renderExtra?: (value: T) => ReactNode
 }
 
-/** Grupo de radios presentados como tarjetas seleccionables. */
 export function ChoiceCardGroup<T extends string>({
   legend,
   name,

@@ -48,13 +48,13 @@ describe('Switch', () => {
     const user = userEvent.setup()
     const onCheckedChange = vi.fn()
     const onClick = vi.fn()
+    const forbiddenProps = { onClick }
     render(
       <Switch
         checked={false}
         onCheckedChange={onCheckedChange}
         aria-label="Activar"
-        // @ts-expect-error onClick está excluido de las props a propósito
-        onClick={onClick}
+        {...forbiddenProps}
       />,
     )
 

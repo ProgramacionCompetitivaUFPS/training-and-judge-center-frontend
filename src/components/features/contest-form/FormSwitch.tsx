@@ -12,7 +12,6 @@ interface FormSwitchProps {
   disabled?: boolean
 }
 
-/** Interruptor con etiqueta y ayuda, ligado a un campo booleano del formulario de competencias. */
 export function FormSwitch({ name, label, hint, disabled }: FormSwitchProps) {
   const { control, setValue } = useFormContext<CreateContestFormData>()
   const checked = useWatch({ control, name }) ?? false
