@@ -96,6 +96,11 @@ export interface ContestFormLocks {
   lateRegistrationDisabled: boolean
 }
 
+function colorsLockOf({ status, locked }: Pick<ContestDetail, 'status' | 'locked'>): ColorsLock {
+  if (status === 'FINISHED') return 'finished'
+  return locked === true ? 'locked' : null
+}
+
 export function getContestFormLocks(contest: Pick<ContestDetail, 'status' | 'locked'> | undefined): ContestFormLocks {
   if (!contest) {
     return { startLocked: false, endLocked: false, colorsLock: null, lateRegistrationDisabled: false }
@@ -104,7 +109,7 @@ export function getContestFormLocks(contest: Pick<ContestDetail, 'status' | 'loc
   return {
     startLocked: contest.status !== 'SCHEDULED',
     endLocked: finished,
-    colorsLock: finished ? 'finished' : contest.locked === true ? 'locked' : null,
+    colorsLock: colorsLockOf(contest),
     lateRegistrationDisabled: finished,
   }
 }

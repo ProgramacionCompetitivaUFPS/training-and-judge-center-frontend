@@ -13,7 +13,7 @@ const FREEZE_PRESETS = [
 
 const FREEZE_DEFAULT_MIN_DURATION_MS = 4 * 60 * 60 * 1000
 
-export function FreezeField({ isEditing }: { isEditing: boolean }) {
+export function FreezeField({ isEditing }: Readonly<{ isEditing: boolean }>) {
   const { register, setValue, control, formState: { errors, dirtyFields } } = useFormContext<CreateContestFormData>()
   const [startTime, endTime, freezeMinutes] = useWatch({ control, name: ['startTime', 'endTime', 'freezeMinutes'] })
   const freezeTouched = !!dirtyFields.freezeMinutes

@@ -16,7 +16,7 @@ interface HostProps {
   children: ReactNode
 }
 
-function ContestFormHost({ defaultValues, onForm, children }: HostProps) {
+function ContestFormHost({ defaultValues, onForm, children }: Readonly<HostProps>) {
   const form = useForm<CreateContestFormData>({
     defaultValues: { ...CONTEST_FORM_DEFAULTS, ...defaultValues },
   })

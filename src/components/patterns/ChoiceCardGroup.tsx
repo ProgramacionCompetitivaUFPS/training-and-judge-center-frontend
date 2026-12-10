@@ -27,7 +27,7 @@ export function ChoiceCardGroup<T extends string>({
   layout = 'row',
   disabled,
   renderExtra,
-}: ChoiceCardGroupProps<T>) {
+}: Readonly<ChoiceCardGroupProps<T>>) {
   const baseId = useId()
 
   return (

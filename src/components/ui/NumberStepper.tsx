@@ -23,7 +23,7 @@ export function NumberStepper({
   min = 1,
   error,
   disabled,
-}: NumberStepperProps) {
+}: Readonly<NumberStepperProps>) {
   return (
     <div>
       <div

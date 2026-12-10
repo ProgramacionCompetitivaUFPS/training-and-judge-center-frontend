@@ -22,7 +22,7 @@ const PARTICIPATION_OPTIONS: ChoiceOption<ParticipationMode>[] = MODE_DESCRIPTIO
   description,
 }))
 
-export function ParticipationSection({ isEditing }: { isEditing: boolean }) {
+export function ParticipationSection({ isEditing }: Readonly<{ isEditing: boolean }>) {
   const { register, setValue, control, formState: { errors } } = useFormContext<CreateContestFormData>()
   const mode = useWatch({ control, name: 'participationMode' }) ?? 'INDIVIDUAL'
   const isTeamMode = mode === 'TEAM' || mode === 'MIXED'

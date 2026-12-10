@@ -8,7 +8,7 @@ interface FormSectionProps {
   children: ReactNode
 }
 
-export function FormSection({ icon, title, description, children }: FormSectionProps) {
+export function FormSection({ icon, title, description, children }: Readonly<FormSectionProps>) {
   return (
     <Card>
       <CardContent className="pt-6">

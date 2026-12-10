@@ -29,7 +29,7 @@ interface RevealModeFieldProps {
   delayError?: string
 }
 
-export function RevealModeField({ mode, onModeChange, delay, onDelayChange, delayError }: RevealModeFieldProps) {
+export function RevealModeField({ mode, onModeChange, delay, onDelayChange, delayError }: Readonly<RevealModeFieldProps>) {
   return (
     <div>
       <h4 className="text-sm font-bold text-neutral-text-primary">Revelado de resultados</h4>

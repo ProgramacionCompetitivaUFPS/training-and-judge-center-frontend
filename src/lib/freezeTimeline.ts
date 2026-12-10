@@ -35,11 +35,15 @@ function anchorOf(percent: number): MarkerAnchor {
   return 'center'
 }
 
+function tailMinutes({ durationMinutes, revealKind, revealAtMinutes }: ContestSchedule): number {
+  if (revealKind === 'manual') return MANUAL_TAIL_MINUTES
+  if (revealKind === 'auto' && revealAtMinutes !== null) return revealAtMinutes - durationMinutes
+  return 0
+}
+
 export function buildTimelineGeometry(schedule: ContestSchedule, nowMinutes?: number): TimelineGeometry {
-  const { durationMinutes: duration, freezeStartMinutes: freezeStart, revealKind, revealAtMinutes } = schedule
-  const tail = revealKind === 'auto' && revealAtMinutes !== null
-    ? revealAtMinutes - duration
-    : revealKind === 'manual' ? MANUAL_TAIL_MINUTES : 0
+  const { durationMinutes: duration, freezeStartMinutes: freezeStart, revealKind } = schedule
+  const tail = tailMinutes(schedule)
   const total = duration + tail
 
   const segments: TimelineSegment[] = [{ kind: 'live', minutes: freezeStart ?? duration }]

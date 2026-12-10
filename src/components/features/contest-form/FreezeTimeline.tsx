@@ -41,7 +41,7 @@ interface FreezeTimelineProps {
   nowMinutes?: number
 }
 
-export function FreezeTimeline({ schedule, startTime, nowMinutes }: FreezeTimelineProps) {
+export function FreezeTimeline({ schedule, startTime, nowMinutes }: Readonly<FreezeTimelineProps>) {
   const { segments, markers } = buildTimelineGeometry(schedule, nowMinutes)
   const startMs = new Date(startTime).getTime()
 

@@ -12,7 +12,7 @@ interface FormSwitchProps {
   disabled?: boolean
 }
 
-export function FormSwitch({ name, label, hint, disabled }: FormSwitchProps) {
+export function FormSwitch({ name, label, hint, disabled }: Readonly<FormSwitchProps>) {
   const { control, setValue } = useFormContext<CreateContestFormData>()
   const checked = useWatch({ control, name }) ?? false
   const labelId = useId()

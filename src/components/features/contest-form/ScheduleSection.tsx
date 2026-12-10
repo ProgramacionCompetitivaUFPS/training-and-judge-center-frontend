@@ -9,7 +9,7 @@ import type { CreateContestFormData } from '@/lib/schemas/contest'
 
 const LOCKED_INPUT_CLASS = 'bg-neutral-background text-neutral-text-muted cursor-not-allowed'
 
-export function ScheduleSection({ locks }: { locks: ContestFormLocks }) {
+export function ScheduleSection({ locks }: Readonly<{ locks: ContestFormLocks }>) {
   const { register, control, formState: { errors } } = useFormContext<CreateContestFormData>()
   const [startTime, endTime] = useWatch({ control, name: ['startTime', 'endTime'] })
 
