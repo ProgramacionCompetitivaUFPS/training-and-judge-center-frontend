@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 
 import type { ContestSchedule } from '@/lib/contestSchedule'
 
@@ -21,8 +21,8 @@ describe('FreezeTimeline', () => {
     expect(screen.getByText('13:00')).toBeInTheDocument()
     expect(screen.getByText('Fin')).toBeInTheDocument()
     expect(screen.getByText('14:00')).toBeInTheDocument()
-    expect(screen.getByText('Lo revela un líder')).toBeInTheDocument()
-    expect(screen.getByText('o un administrador')).toBeInTheDocument()
+    expect(screen.getByText('Revelado')).toBeInTheDocument()
+    expect(screen.getByText('Lo hace un líder o administrador')).toBeInTheDocument()
   })
 
   it('muestra la hora del revelado automático posterior al fin', () => {
@@ -39,6 +39,27 @@ describe('FreezeTimeline', () => {
     expect(screen.queryByText('Fin')).not.toBeInTheDocument()
   })
 
+  it('lista los momentos en orden cronológico', () => {
+    render(<FreezeTimeline schedule={schedule()} startTime={START} />)
+
+    const moments = within(screen.getByRole('list', { name: 'Momentos de la competencia' })).getAllByRole('listitem')
+
+    expect(moments.map((item) => item.textContent)).toEqual([
+      'Inicio10:00',
+      'Congela13:00',
+      'Fin14:00',
+      'ReveladoLo hace un líder o administrador',
+    ])
+  })
+
+  it('añade la fecha a cada momento cuando la competencia cruza de día', () => {
+    render(<FreezeTimeline schedule={schedule({ durationMinutes: 1440, freezeStartMinutes: 1380 })} startTime={START} />)
+
+    expect(screen.getByText('1 jun, 10:00')).toBeInTheDocument()
+    expect(screen.getByText('2 jun, 09:00')).toBeInTheDocument()
+    expect(screen.getByText('2 jun, 10:00')).toBeInTheDocument()
+  })
+
   it('marca el momento actual si se le indica', () => {
     render(<FreezeTimeline schedule={schedule()} startTime={START} nowMinutes={85} />)
 
@@ -52,12 +73,9 @@ describe('FreezeTimeline', () => {
     expect(screen.queryByText('Ahora')).not.toBeInTheDocument()
   })
 
-  it.each(['Así se vivirá la competencia', 'Tabla en vivo', 'Congelada', 'Terminó, sin revelar'])(
-    'muestra el texto «%s»',
-    (text) => {
-      render(<FreezeTimeline schedule={schedule()} startTime={START} />)
+  it('lleva un título', () => {
+    render(<FreezeTimeline schedule={schedule()} startTime={START} />)
 
-      expect(screen.getByText(text)).toBeInTheDocument()
-    },
-  )
+    expect(screen.getByText('Así se vivirá la competencia')).toBeInTheDocument()
+  })
 })

@@ -47,29 +47,12 @@ describe('buildTimelineGeometry', () => {
 
   it('el marcador de revelado llega al 100 % y se ancla a la derecha', () => {
     const reveal = buildTimelineGeometry(AUTO_AFTER_END).markers.find((m) => m.key === 'reveal')
-    expect(reveal).toMatchObject({ percent: 100, anchor: 'end', side: 'below' })
+    expect(reveal).toMatchObject({ percent: 100, anchor: 'end' })
   })
 
   it('el marcador de inicio está en 0 % y se ancla a la izquierda', () => {
     const start = buildTimelineGeometry(NONE).markers.find((m) => m.key === 'start')
-    expect(start).toMatchObject({ percent: 0, anchor: 'start', side: 'above' })
-  })
-
-  it.each<[string, ContestSchedule, number | undefined, MarkerKey, MarkerKey]>([
-    ['congelar y fin', { ...AUTO_AT_END, freezeStartMinutes: 239 }, undefined, 'freeze', 'endAndReveal'],
-    ['inicio y congelar', { ...AUTO_AT_END, freezeStartMinutes: 1 }, undefined, 'freeze', 'start'],
-    ['ahora y revelado', MANUAL, 239, 'now', 'revealManual'],
-  ])('separa en filas distintas las etiquetas cercanas: %s', (_, schedule, nowMinutes, moved, fixed) => {
-    const { markers } = buildTimelineGeometry(schedule, nowMinutes)
-    const sideOf = (key: MarkerKey) => markers.find((m) => m.key === key)?.side
-
-    expect(sideOf(moved)).not.toBe(sideOf(fixed))
-  })
-
-  it('usa una tercera fila si las dos primeras están ocupadas', () => {
-    const { markers } = buildTimelineGeometry({ ...AUTO_AFTER_END, freezeStartMinutes: 239, revealAtMinutes: 241 })
-
-    expect(markers.find((m) => m.key === 'freeze')?.side).toBe('lower')
+    expect(start).toMatchObject({ percent: 0, anchor: 'start' })
   })
 
   it('con revelado incompleto termina en el fin, sin cola', () => {

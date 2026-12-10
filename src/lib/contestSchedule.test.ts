@@ -64,7 +64,8 @@ describe('describeSchedule', () => {
     ['freeze con revelado al terminar', { durationMinutes: 240, freezeStartMinutes: 180, revealKind: 'auto', revealAtMinutes: 240 }, { table: 'Se congela a las 13:00', results: 'Se revelan a las 14:00' }],
     ['freeze con revelado 30 min después', { durationMinutes: 240, freezeStartMinutes: 180, revealKind: 'auto', revealAtMinutes: 270 }, { table: 'Se congela a las 13:00', results: 'Se revelan a las 14:30' }],
     ['freeze con la espera sin completar', { durationMinutes: 240, freezeStartMinutes: 180, revealKind: 'incomplete', revealAtMinutes: null }, { table: 'Se congela a las 13:00', results: 'Falta indicar los minutos de espera' }],
-    ['revelado otro día incluye la fecha', { durationMinutes: 240, freezeStartMinutes: 180, revealKind: 'auto', revealAtMinutes: 1680 }, { table: 'Se congela a las 13:00', results: 'Se revelan el 2 jun a las 14:00' }],
+    ['si el revelado cae otro día todo lleva fecha', { durationMinutes: 240, freezeStartMinutes: 180, revealKind: 'auto', revealAtMinutes: 1680 }, { table: 'Se congela el 1 jun a las 13:00', results: 'Se revelan el 2 jun a las 14:00' }],
+    ['una competencia que cruza de día lleva fecha', { durationMinutes: 1440, freezeStartMinutes: 1380, revealKind: 'manual', revealAtMinutes: null }, { table: 'Se congela el 2 jun a las 09:00', results: 'Los revela un líder o administrador' }],
   ])('%s', (_, schedule, expected) => {
     expect(describeSchedule(schedule, START)).toEqual(expected)
   })

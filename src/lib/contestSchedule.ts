@@ -53,6 +53,19 @@ export function formatTimeOfDay(ms: number): string {
   return new Date(ms).toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
 }
 
+export function spansSeveralDays({ durationMinutes, revealAtMinutes }: ContestSchedule, startMs: number): boolean {
+  const lastMs = startMs + (revealAtMinutes ?? durationMinutes) * MS_PER_MINUTE
+  return new Date(startMs).toDateString() !== new Date(lastMs).toDateString()
+}
+
+function formatDay(ms: number): string {
+  return new Date(ms).toLocaleDateString('es', { day: 'numeric', month: 'short' })
+}
+
+export function formatMoment(ms: number, withDate: boolean): string {
+  return withDate ? `${formatDay(ms)}, ${formatTimeOfDay(ms)}` : formatTimeOfDay(ms)
+}
+
 export function describeSchedule(schedule: ContestSchedule | null, startTime: string): { table: string; results: string } {
   if (!schedule) return { table: '—', results: '—' }
   if (schedule.freezeStartMinutes === null) {
@@ -60,20 +73,19 @@ export function describeSchedule(schedule: ContestSchedule | null, startTime: st
   }
 
   const startMs = new Date(startTime).getTime()
-  const table = `Se congela a las ${formatTimeOfDay(startMs + schedule.freezeStartMinutes * MS_PER_MINUTE)}`
-  return { table, results: describeResults(schedule, startMs) }
+  const withDate = spansSeveralDays(schedule, startMs)
+  const when = (minutes: number) => {
+    const ms = startMs + minutes * MS_PER_MINUTE
+    const time = `a las ${formatTimeOfDay(ms)}`
+    return withDate ? `el ${formatDay(ms)} ${time}` : time
+  }
+  return { table: `Se congela ${when(schedule.freezeStartMinutes)}`, results: describeResults(schedule, when) }
 }
 
-function describeResults({ revealKind, revealAtMinutes, durationMinutes }: ContestSchedule, startMs: number): string {
+function describeResults({ revealKind, revealAtMinutes }: ContestSchedule, when: (minutes: number) => string): string {
   if (revealKind === 'incomplete') return 'Falta indicar los minutos de espera'
   if (revealKind !== 'auto' || revealAtMinutes === null) return 'Los revela un líder o administrador'
-
-  const end = new Date(startMs + durationMinutes * MS_PER_MINUTE)
-  const reveal = new Date(startMs + revealAtMinutes * MS_PER_MINUTE)
-  const time = formatTimeOfDay(reveal.getTime())
-  if (reveal.toDateString() === end.toDateString()) return `Se revelan a las ${time}`
-  const day = reveal.toLocaleDateString('es', { day: 'numeric', month: 'short' })
-  return `Se revelan el ${day} a las ${time}`
+  return `Se revelan ${when(revealAtMinutes)}`
 }
 
 export function formatDurationFromDates(start: string, end: string): string {
