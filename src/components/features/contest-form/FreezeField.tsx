@@ -22,7 +22,7 @@ export function FreezeField({ isEditing }: Readonly<{ isEditing: boolean }>) {
   useEffect(() => {
     if (isEditing || freezeTouched || presetChosenRef.current || !startTime || !endTime) return
     const durationMs = new Date(endTime).getTime() - new Date(startTime).getTime()
-    if (!(durationMs > 0)) return
+    if (Number.isNaN(durationMs) || durationMs <= 0) return
     setValue('freezeMinutes', durationMs >= FREEZE_DEFAULT_MIN_DURATION_MS ? 60 : 0, { shouldValidate: true })
   }, [isEditing, freezeTouched, startTime, endTime, setValue])
 
@@ -37,7 +37,7 @@ export function FreezeField({ isEditing }: Readonly<{ isEditing: boolean }>) {
       <p className="mb-3 mt-1 text-sm text-neutral-text-muted">
         Durante los últimos minutos los participantes ven la tabla congelada y los envíos nuevos aparecen como «?».
       </p>
-      <div role="group" aria-label="Atajos de freeze" className="flex flex-wrap gap-2">
+      <fieldset aria-label="Atajos de freeze" className="flex flex-wrap gap-2">
         {FREEZE_PRESETS.map((preset) => {
           const selected = Number(freezeMinutes) === preset.minutes
           return (
@@ -54,7 +54,7 @@ export function FreezeField({ isEditing }: Readonly<{ isEditing: boolean }>) {
             </Button>
           )
         })}
-      </div>
+      </fieldset>
       <div className="mt-4 max-w-xs">
         <Input
           label="Freeze (minutos antes del fin)"

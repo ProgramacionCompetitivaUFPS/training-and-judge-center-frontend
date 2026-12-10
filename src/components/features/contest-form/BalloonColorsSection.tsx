@@ -33,8 +33,7 @@ export function BalloonColorsSection({ problems, draft, lock, disabled }: Readon
       title="Colores de los globos"
       description="El color con el que se marca cada problema en la tabla de posiciones."
     >
-      <div
-        role="group"
+      <fieldset
         aria-label="Vista previa de los globos"
         className="mb-2 flex flex-wrap items-end gap-1.5 rounded-md border border-neutral-border bg-neutral-background px-4 py-3"
       >
@@ -47,7 +46,7 @@ export function BalloonColorsSection({ problems, draft, lock, disabled }: Readon
             className="h-12 w-10"
           />
         ))}
-      </div>
+      </fieldset>
       <ul className="divide-y divide-neutral-border">
         {sorted.map((problem) => {
           const letter = problemLabel(problem.position)

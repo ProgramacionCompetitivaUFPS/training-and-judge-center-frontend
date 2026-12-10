@@ -3,8 +3,8 @@ import { cn } from '@/lib/utils'
 
 export interface SwitchProps
   extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onChange' | 'onClick' | 'role' | 'type'> {
-  checked: boolean
-  onCheckedChange: (checked: boolean) => void
+  readonly checked: boolean
+  readonly onCheckedChange: (checked: boolean) => void
 }
 
 const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(

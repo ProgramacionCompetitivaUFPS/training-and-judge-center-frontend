@@ -20,8 +20,7 @@ export function useBalloonDraft(problems: ContestProblem[] | undefined): Balloon
       const saved = savedColorOf(problems, slug)
       setColors((draft) => {
         if (color === saved) {
-          const { [slug]: _unchanged, ...rest } = draft
-          return rest
+          return Object.fromEntries(Object.entries(draft).filter(([key]) => key !== slug))
         }
         return { ...draft, [slug]: color }
       })

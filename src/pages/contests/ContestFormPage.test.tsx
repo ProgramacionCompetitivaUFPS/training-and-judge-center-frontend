@@ -7,7 +7,7 @@ import { http, HttpResponse, delay } from 'msw'
 import { server } from '@/mocks/server'
 import { createTestQueryClient } from '@/test/renderWithProviders'
 import { setAccessToken, clearAccessToken } from '@/lib/tokenStore'
-import { mockCurrentUser, mockContests } from '@/mocks/data'
+import { mockCurrentUser, mockContests, mockGroupDetails } from '@/mocks/data'
 import { ContestFormPage } from './ContestFormPage'
 
 vi.mock('@/hooks/useContestSession', () => ({
@@ -175,6 +175,59 @@ describe('ContestFormPage', () => {
 
     await waitFor(() => {
       expect(mockToast).toHaveBeenCalledWith(expect.objectContaining({ title: 'Creado' }))
+    })
+  })
+
+  describe('sin liderazgo del grupo', () => {
+    const originalRole = mockCurrentUser.role
+
+    beforeEach(() => {
+      mockCurrentUser.role = 'COACH'
+      server.use(
+        http.get('http://localhost:8080/api/groups/:groupId', () =>
+          HttpResponse.json({
+            ...mockGroupDetails['group-1'],
+            userMembership: { isMember: true, role: 'MEMBER', joinedAt: '2024-09-01T12:00:00Z' },
+          }),
+        ),
+      )
+    })
+
+    afterEach(() => {
+      mockCurrentUser.role = originalRole
+    })
+
+    it.each([
+      ['crear', renderCreate],
+      ['editar', renderEdit],
+    ])('no deja %s competencias y ofrece volver al grupo', async (action, renderForm) => {
+      renderForm()
+
+      expect(await screen.findByText(`No tienes permiso para ${action} competencias en este grupo.`)).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: 'Volver al grupo' })).toBeInTheDocument()
+      expect(screen.queryByRole('textbox', { name: /nombre/i })).not.toBeInTheDocument()
+    })
+  })
+
+  it('explica que la modalidad no se puede cambiar si ya hay equipos registrados', async () => {
+    const user = userEvent.setup()
+    server.use(
+      http.put('http://localhost:8080/api/groups/:groupId/contests/:contestId', () =>
+        HttpResponse.json({ error: 'CONTEST_HAS_TEAM_REGISTRATIONS', message: 'x' }, { status: 409 }),
+      ),
+    )
+    renderEdit('group-1', 'contest-2')
+
+    await user.type(await screen.findByRole('textbox', { name: /nombre/i }), ' editada')
+    await user.click(screen.getByRole('button', { name: 'Guardar cambios' }))
+
+    await waitFor(() => {
+      expect(mockToast).toHaveBeenCalledWith(
+        expect.objectContaining({
+          title: 'No se puede cambiar la modalidad',
+          description: 'Ya hay equipos registrados en esta competencia.',
+        }),
+      )
     })
   })
 

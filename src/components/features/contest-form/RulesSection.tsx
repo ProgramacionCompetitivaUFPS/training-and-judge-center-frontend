@@ -70,7 +70,7 @@ export function RulesSection({ isEditing, existing }: Readonly<RulesSectionProps
           <div className="flex items-start gap-3 rounded-md bg-neutral-background p-4 text-sm text-neutral-text-primary">
             <Info className="mt-0.5 h-5 w-5 shrink-0 text-neutral-text-muted" />
             <p>
-              <strong className="block">Sin freeze, la tabla se ve en vivo hasta el final.</strong>
+              <strong className="block">Sin freeze, la tabla se ve en vivo hasta el final.</strong>{' '}
               No hay resultados que revelar. Elige 30, 60 o 90 minutos si quieres un cierre con suspenso.
             </p>
           </div>

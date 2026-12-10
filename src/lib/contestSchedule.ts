@@ -31,7 +31,7 @@ export function buildContestSchedule(input: ScheduleInput): ContestSchedule | nu
   }
 
   const freeze = Number(input.freezeMinutes)
-  if (!(freeze < durationMinutes)) return null
+  if (freeze >= durationMinutes) return null
   const freezeStartMinutes = durationMinutes - freeze
 
   const delayMinutes = toAutoRevealMinutes(input.revealMode, input.revealDelay)
