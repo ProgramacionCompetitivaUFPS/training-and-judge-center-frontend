@@ -323,6 +323,7 @@ describe('GroupFormPage — etiquetas', () => {
   it('nombra los buscadores de líderes y miembros', async () => {
     renderCreate()
 
-    expect(await screen.findAllByRole('textbox', { name: 'O busca y agrega uno' })).toHaveLength(2)
+    expect(await screen.findByRole('textbox', { name: 'Buscar y agregar líder' })).toBeInTheDocument()
+    expect(screen.getByRole('textbox', { name: 'Buscar y agregar miembro' })).toBeInTheDocument()
   })
 })

@@ -3,13 +3,13 @@ import { renderHook, act } from '@testing-library/react'
 import { useAutoRevealField } from './useAutoRevealField'
 import { contestFormWrapper, type ContestFormHolder } from '@/test/renderWithContestForm'
 
-function setup(initialSaved: number | null | undefined = undefined) {
+function setup(initialSaved: number | null | undefined = undefined, values?: Parameters<typeof contestFormWrapper>[0]) {
   const holder: ContestFormHolder = {}
   const rendered = renderHook(
     ({ saved }: { saved: number | null | undefined }) => useAutoRevealField(saved),
     {
       initialProps: { saved: initialSaved },
-      wrapper: contestFormWrapper(undefined, holder),
+      wrapper: contestFormWrapper(values, holder),
     },
   )
   return { ...rendered, holder }
@@ -42,13 +42,17 @@ describe('useAutoRevealField', () => {
   })
 
   it('reaplica el borrador de modo y espera cuando la competencia se recarga', async () => {
-    const { result, rerender } = setup(30)
+    const { result, rerender, holder } = setup(30, { autoRevealMode: 'delay', autoRevealDelay: 30 })
     await act(async () => { result.current.setMode('manual') })
-    expect(result.current.mode).toBe('manual')
 
     rerender({ saved: 45 })
+    await act(async () => {
+      holder.form?.setValue('autoRevealMode', 'delay')
+      holder.form?.setValue('autoRevealDelay', 45)
+    })
 
     expect(result.current.mode).toBe('manual')
+    expect(result.current.delay).toBe(30)
   })
 
   it('reaplica una espera editada tras una recarga que trae otro valor', async () => {

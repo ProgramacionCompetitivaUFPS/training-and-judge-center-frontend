@@ -41,7 +41,7 @@ export function NumberStepper({
         >
           −
         </button>
-        <div className="flex items-center gap-1.5 border-x border-neutral-border px-3">
+        <div className="flex items-center gap-1.5 border-x border-neutral-border px-3 focus-within:ring-2 focus-within:ring-inset focus-within:ring-brand-primary">
           <input
             type="number"
             min={min}

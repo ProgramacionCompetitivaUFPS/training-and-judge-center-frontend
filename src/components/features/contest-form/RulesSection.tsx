@@ -4,6 +4,7 @@ import { Info, Trophy } from 'lucide-react'
 import { FormSection } from '@/components/patterns/FormSection'
 import { Input } from '@/components/ui'
 import { useAutoRevealField } from '@/hooks/useAutoRevealField'
+import { useNow } from '@/hooks/useNow'
 import { isFreezeEnabled } from '@/lib/autoReveal'
 import { buildContestSchedule } from '@/lib/contestSchedule'
 import type { CreateContestFormData } from '@/lib/schemas/contest'
@@ -13,9 +14,9 @@ import { FreezeField } from './FreezeField'
 import { FreezeTimeline } from './FreezeTimeline'
 import { RevealModeField } from './RevealModeField'
 
-function minutesElapsed(contest: ContestDetail | undefined): number | undefined {
-  if (contest?.status !== 'ACTIVE') return undefined
-  return (Date.now() - new Date(contest.startTime).getTime()) / 60_000
+function minutesElapsed(startTime: string | undefined, now: number): number | undefined {
+  if (!startTime) return undefined
+  return (now - new Date(startTime).getTime()) / 60_000
 }
 
 interface RulesSectionProps {
@@ -27,8 +28,11 @@ export function RulesSection({ isEditing, existing }: Readonly<RulesSectionProps
   const { register, control, formState: { errors } } = useFormContext<CreateContestFormData>()
   const [startTime, endTime, freezeMinutes] = useWatch({ control, name: ['startTime', 'endTime', 'freezeMinutes'] })
   const reveal = useAutoRevealField(existing?.autoRevealMinutes)
+  const now = useNow(60_000)
+  const runningSince = existing?.status === 'ACTIVE' ? existing.startTime : undefined
+  const timelineStart = runningSince ?? startTime
   const schedule = buildContestSchedule({
-    startTime,
+    startTime: timelineStart,
     endTime,
     freezeMinutes,
     revealMode: reveal.mode,
@@ -56,7 +60,7 @@ export function RulesSection({ isEditing, existing }: Readonly<RulesSectionProps
         {isFreezeEnabled(freezeMinutes) ? (
           <>
             {schedule && (
-              <FreezeTimeline schedule={schedule} startTime={startTime} nowMinutes={minutesElapsed(existing)} />
+              <FreezeTimeline schedule={schedule} startTime={timelineStart} nowMinutes={minutesElapsed(runningSince, now)} />
             )}
             <RevealModeField
               mode={reveal.mode}

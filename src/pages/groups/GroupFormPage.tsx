@@ -228,7 +228,7 @@ export function GroupFormPage() {
                     />
                     <p className="text-xs text-neutral-text-muted mt-1">Solo coaches o admins pueden ser líderes</p>
                     <div className="mt-2">
-                      <label htmlFor="lead-search" className="text-xs text-neutral-text-muted mb-1 block">O busca y agrega uno</label>
+                      <label htmlFor="lead-search" className="text-xs text-neutral-text-muted mb-1 block">Buscar y agregar líder</label>
                       <SearchSelect
                         id="lead-search"
                         query={leadSearchQuery}
@@ -256,7 +256,7 @@ export function GroupFormPage() {
                       placeholder="student_alice, student_bob"
                     />
                     <div className="mt-2">
-                      <label htmlFor="member-search" className="text-xs text-neutral-text-muted mb-1 block">O busca y agrega uno</label>
+                      <label htmlFor="member-search" className="text-xs text-neutral-text-muted mb-1 block">Buscar y agregar miembro</label>
                       <SearchSelect
                         id="member-search"
                         query={memberSearchQuery}

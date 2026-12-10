@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui'
 import type { BalloonDraft } from '@/hooks/useBalloonDraft'
 import { resolveBalloonColor } from '@/lib/balloon'
 import type { ColorsLock } from '@/lib/contestForm'
+import { buildColorUpdatePayload } from '@/lib/contestProblems'
 import { problemLabel } from '@/lib/utils'
 import type { ContestProblem } from '@/types/contest'
 
@@ -24,6 +25,8 @@ interface BalloonColorsSectionProps {
 
 export function BalloonColorsSection({ problems, draft, lock, disabled }: Readonly<BalloonColorsSectionProps>) {
   const sorted = [...problems].sort((a, b) => a.position - b.position)
+  const changes = buildColorUpdatePayload(problems, draft.colors) ?? []
+  const unsaved = new Set(changes.filter((item) => item.color).map((item) => item.slug))
   const colorOf = (problem: ContestProblem) =>
     problem.slug in draft.colors ? draft.colors[problem.slug] : problem.color
 
@@ -62,7 +65,7 @@ export function BalloonColorsSection({ problems, draft, lock, disabled }: Readon
               <span className="text-sm font-medium text-neutral-text-primary">
                 {letter}. {problem.title} <span className="text-neutral-text-muted">({problem.slug})</span>
               </span>
-              {problem.slug in draft.colors && <Badge variant="warning">Sin guardar</Badge>}
+              {unsaved.has(problem.slug) && <Badge variant="warning">Sin guardar</Badge>}
             </li>
           )
         })}

@@ -126,10 +126,19 @@ describe('ContestFormPage', () => {
   })
 
   it('muestra el estado y la cuenta regresiva al editar una competencia en curso', async () => {
+    const contest = mockContests.find((c) => c.id === 'contest-2')
+    const endTime = new Date(Date.now() + 3 * 3_600_000 + 30_000).toISOString()
+    server.use(
+      http.get('http://localhost:8080/api/groups/:groupId/contests/:contestId', () =>
+        HttpResponse.json({ ...contest, status: 'ACTIVE', endTime }),
+      ),
+    )
+
     renderEdit('group-1', 'contest-2')
 
     expect(await screen.findByText('En curso')).toBeInTheDocument()
     expect(screen.getByText('Termina en')).toBeInTheDocument()
+    expect(screen.getByText(/^03:00:\d{2}$/)).toBeInTheDocument()
   })
 
   it('no muestra estado al crear', async () => {
@@ -701,7 +710,7 @@ describe('ContestFormPage', () => {
       if (!contest) throw new Error('contest-2 missing from mocks')
       contest.autoRevealMinutes = 30
       const bodies = conflictOnFirstPut()
-      reloadAfterFirstGet((base) => ({ ...base, autoRevealMinutes: null }))
+      reloadAfterFirstGet((base) => ({ ...base, autoRevealMinutes: null, penalty: 35 }))
       renderEdit('group-1', 'contest-2')
       const delayInput = await screen.findByLabelText('Minutos de espera')
 
@@ -712,6 +721,7 @@ describe('ContestFormPage', () => {
       await waitFor(() => {
         expect(mockToast).toHaveBeenCalledWith(expect.objectContaining({ title: 'La competencia cambió' }))
       })
+      await waitFor(() => expect(screen.getByLabelText('Penalización')).toHaveValue(35))
       await user.click(screen.getByRole('button', { name: 'Guardar cambios' }))
 
       // Assert

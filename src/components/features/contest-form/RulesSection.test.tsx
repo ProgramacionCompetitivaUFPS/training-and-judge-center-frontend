@@ -79,6 +79,27 @@ describe('RulesSection', () => {
     expect(screen.getByText('11:25')).toBeInTheDocument()
   })
 
+  it('avanza el momento actual cada minuto', () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2027-06-01T11:25'))
+    renderWithContestForm(<RulesSection isEditing existing={runningContest()} />, { ...DATES, freezeMinutes: 60 })
+
+    act(() => { vi.advanceTimersByTime(60_000) })
+
+    expect(screen.getByText('11:26')).toBeInTheDocument()
+  })
+
+  it('en una competencia en curso toma el inicio guardado, no el texto del campo', () => {
+    renderWithContestForm(<RulesSection isEditing existing={runningContest()} />, {
+      ...DATES,
+      startTime: '2027-06-01T09:00',
+      freezeMinutes: 60,
+    })
+
+    expect(screen.getByText('10:00')).toBeInTheDocument()
+    expect(screen.queryByText('09:00')).not.toBeInTheDocument()
+  })
+
   it('al crear no marca el momento actual', async () => {
     renderWithContestForm(<RulesSection isEditing={false} />, { ...DATES, freezeMinutes: 60 })
     await act(async () => {})

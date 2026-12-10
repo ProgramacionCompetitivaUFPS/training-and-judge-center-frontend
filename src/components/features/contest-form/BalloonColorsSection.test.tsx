@@ -53,6 +53,12 @@ describe('BalloonColorsSection', () => {
     expect(rows[1]).not.toHaveTextContent('Sin guardar')
   })
 
+  it('no marca «Sin guardar» cuando el borrador ya coincide con lo guardado', () => {
+    renderSection({ colors: { 'two-sum': '#E11D48' } })
+
+    expect(screen.queryByText('Sin guardar')).not.toBeInTheDocument()
+  })
+
   it('explica el bloqueo de una competencia finalizada', () => {
     renderSection({ lock: 'finished', disabled: true })
 

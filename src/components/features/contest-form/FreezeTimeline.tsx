@@ -1,5 +1,5 @@
 import { formatTimeOfDay, type ContestSchedule } from '@/lib/contestSchedule'
-import { buildTimelineGeometry, type MarkerAnchor, type MarkerKey, type SegmentKind } from '@/lib/freezeTimeline'
+import { buildTimelineGeometry, type MarkerAnchor, type MarkerKey, type MarkerSide, type SegmentKind } from '@/lib/freezeTimeline'
 import { cn } from '@/lib/utils'
 
 const SEGMENT_CLASS: Record<SegmentKind, string> = {
@@ -17,7 +17,7 @@ const ANCHOR_CLASS: Record<MarkerAnchor, string> = {
   end: '-translate-x-full items-end text-right',
 }
 
-const SIDE_CLASS = { above: 'top-0', below: 'top-[4.5rem]' }
+const SIDE_CLASS: Record<MarkerSide, string> = { above: 'top-0', below: 'top-[4.5rem]', lower: 'top-[7rem]' }
 
 const MARKER_LABEL: Record<MarkerKey, string> = {
   start: 'Inicio',
@@ -44,11 +44,12 @@ interface FreezeTimelineProps {
 export function FreezeTimeline({ schedule, startTime, nowMinutes }: Readonly<FreezeTimelineProps>) {
   const { segments, markers } = buildTimelineGeometry(schedule, nowMinutes)
   const startMs = new Date(startTime).getTime()
+  const hasLowerRow = markers.some((marker) => marker.side === 'lower')
 
   return (
     <div className="rounded-md border border-neutral-border bg-neutral-background px-6 pt-4">
       <p className="text-sm font-semibold text-neutral-text-primary">Así se vivirá la competencia</p>
-      <div className="relative pb-[3.25rem] pt-11">
+      <div className={cn('relative pt-11', hasLowerRow ? 'pb-[5.75rem]' : 'pb-[3.25rem]')}>
         <div aria-hidden="true" className="flex h-3.5 overflow-hidden rounded-pill bg-neutral-border">
           {segments.map(({ kind, minutes }) => (
             <div

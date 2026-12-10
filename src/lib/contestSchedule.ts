@@ -1,7 +1,7 @@
 import { isFreezeEnabled, toAutoRevealMinutes, type AutoRevealMode } from '@/lib/autoReveal'
 import { formatDuration } from '@/lib/utils'
 
-export type RevealKind = 'none' | 'manual' | 'auto'
+export type RevealKind = 'none' | 'manual' | 'auto' | 'incomplete'
 
 export interface ContestSchedule {
   durationMinutes: number
@@ -20,6 +20,10 @@ export interface ScheduleInput {
 
 const MS_PER_MINUTE = 60_000
 
+function isValidDelay(delay: number | undefined): boolean {
+  return delay !== undefined && Number.isInteger(delay) && delay >= 1
+}
+
 export function buildContestSchedule(input: ScheduleInput): ContestSchedule | null {
   const start = new Date(input.startTime).getTime()
   const end = new Date(input.endTime).getTime()
@@ -34,8 +38,12 @@ export function buildContestSchedule(input: ScheduleInput): ContestSchedule | nu
   if (freeze >= durationMinutes) return null
   const freezeStartMinutes = durationMinutes - freeze
 
+  if (input.revealMode === 'delay' && !isValidDelay(input.revealDelay)) {
+    return { durationMinutes, freezeStartMinutes, revealKind: 'incomplete', revealAtMinutes: null }
+  }
+
   const delayMinutes = toAutoRevealMinutes(input.revealMode, input.revealDelay)
-  if (delayMinutes === null || delayMinutes < 0) {
+  if (delayMinutes === null) {
     return { durationMinutes, freezeStartMinutes, revealKind: 'manual', revealAtMinutes: null }
   }
   return { durationMinutes, freezeStartMinutes, revealKind: 'auto', revealAtMinutes: durationMinutes + delayMinutes }
@@ -52,12 +60,20 @@ export function describeSchedule(schedule: ContestSchedule | null, startTime: st
   }
 
   const startMs = new Date(startTime).getTime()
-  const at = (minutes: number) => formatTimeOfDay(startMs + minutes * MS_PER_MINUTE)
-  const table = `Se congela a las ${at(schedule.freezeStartMinutes)}`
-  const results = schedule.revealKind === 'auto' && schedule.revealAtMinutes !== null
-    ? `Se revelan a las ${at(schedule.revealAtMinutes)}`
-    : 'Los revela un líder o administrador'
-  return { table, results }
+  const table = `Se congela a las ${formatTimeOfDay(startMs + schedule.freezeStartMinutes * MS_PER_MINUTE)}`
+  return { table, results: describeResults(schedule, startMs) }
+}
+
+function describeResults({ revealKind, revealAtMinutes, durationMinutes }: ContestSchedule, startMs: number): string {
+  if (revealKind === 'incomplete') return 'Falta indicar los minutos de espera'
+  if (revealKind !== 'auto' || revealAtMinutes === null) return 'Los revela un líder o administrador'
+
+  const end = new Date(startMs + durationMinutes * MS_PER_MINUTE)
+  const reveal = new Date(startMs + revealAtMinutes * MS_PER_MINUTE)
+  const time = formatTimeOfDay(reveal.getTime())
+  if (reveal.toDateString() === end.toDateString()) return `Se revelan a las ${time}`
+  const day = reveal.toLocaleDateString('es', { day: 'numeric', month: 'short' })
+  return `Se revelan el ${day} a las ${time}`
 }
 
 export function formatDurationFromDates(start: string, end: string): string {

@@ -29,13 +29,7 @@ export function renderWithContestForm(
   defaultValues?: Partial<CreateContestFormData>,
 ): RenderResult & { getForm: () => UseFormReturn<CreateContestFormData> } {
   const holder: ContestFormHolder = {}
-  const result = render(
-    createElement(ContestFormHost, {
-      defaultValues,
-      onForm: (form) => { holder.form = form },
-      children: ui,
-    }),
-  )
+  const result = render(ui, { wrapper: contestFormWrapper(defaultValues, holder) })
   return {
     ...result,
     getForm: () => {

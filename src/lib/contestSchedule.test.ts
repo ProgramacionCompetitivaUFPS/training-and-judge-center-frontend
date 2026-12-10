@@ -32,8 +32,10 @@ describe('buildContestSchedule', () => {
     ['freeze 60 con revelado manual', { freezeMinutes: 60, revealMode: 'manual' }, { durationMinutes: 240, freezeStartMinutes: 180, revealKind: 'manual', revealAtMinutes: null }],
     ['freeze 60 como texto y revelado al terminar', { freezeMinutes: '60', revealMode: 'onFinish' }, { durationMinutes: 240, freezeStartMinutes: 180, revealKind: 'auto', revealAtMinutes: 240 }],
     ['freeze 60 con espera de 30 min', { freezeMinutes: 60, revealMode: 'delay', revealDelay: 30 }, { durationMinutes: 240, freezeStartMinutes: 180, revealKind: 'auto', revealAtMinutes: 270 }],
-    ['espera de modo delay sin valor cuenta como manual', { freezeMinutes: 60, revealMode: 'delay', revealDelay: undefined }, { durationMinutes: 240, freezeStartMinutes: 180, revealKind: 'manual', revealAtMinutes: null }],
-    ['espera negativa cuenta como manual', { freezeMinutes: 60, revealMode: 'delay', revealDelay: -5 }, { durationMinutes: 240, freezeStartMinutes: 180, revealKind: 'manual', revealAtMinutes: null }],
+    ['modo delay sin espera queda incompleto', { freezeMinutes: 60, revealMode: 'delay', revealDelay: undefined }, { durationMinutes: 240, freezeStartMinutes: 180, revealKind: 'incomplete', revealAtMinutes: null }],
+    ['una espera negativa queda incompleta', { freezeMinutes: 60, revealMode: 'delay', revealDelay: -5 }, { durationMinutes: 240, freezeStartMinutes: 180, revealKind: 'incomplete', revealAtMinutes: null }],
+    ['una espera de 0 queda incompleta', { freezeMinutes: 60, revealMode: 'delay', revealDelay: 0 }, { durationMinutes: 240, freezeStartMinutes: 180, revealKind: 'incomplete', revealAtMinutes: null }],
+    ['una espera con decimales queda incompleta', { freezeMinutes: 60, revealMode: 'delay', revealDelay: 1.5 }, { durationMinutes: 240, freezeStartMinutes: 180, revealKind: 'incomplete', revealAtMinutes: null }],
     ['freeze igual o mayor que la duración no produce cronograma', { freezeMinutes: 240 }, null],
   ])('%s', (_, overrides, expected) => {
     expect(buildContestSchedule(scheduleInput(overrides))).toEqual(expected)
@@ -61,6 +63,8 @@ describe('describeSchedule', () => {
     ['freeze con revelado manual', { durationMinutes: 240, freezeStartMinutes: 180, revealKind: 'manual', revealAtMinutes: null }, { table: 'Se congela a las 13:00', results: 'Los revela un líder o administrador' }],
     ['freeze con revelado al terminar', { durationMinutes: 240, freezeStartMinutes: 180, revealKind: 'auto', revealAtMinutes: 240 }, { table: 'Se congela a las 13:00', results: 'Se revelan a las 14:00' }],
     ['freeze con revelado 30 min después', { durationMinutes: 240, freezeStartMinutes: 180, revealKind: 'auto', revealAtMinutes: 270 }, { table: 'Se congela a las 13:00', results: 'Se revelan a las 14:30' }],
+    ['freeze con la espera sin completar', { durationMinutes: 240, freezeStartMinutes: 180, revealKind: 'incomplete', revealAtMinutes: null }, { table: 'Se congela a las 13:00', results: 'Falta indicar los minutos de espera' }],
+    ['revelado otro día incluye la fecha', { durationMinutes: 240, freezeStartMinutes: 180, revealKind: 'auto', revealAtMinutes: 1680 }, { table: 'Se congela a las 13:00', results: 'Se revelan el 2 jun a las 14:00' }],
   ])('%s', (_, schedule, expected) => {
     expect(describeSchedule(schedule, START)).toEqual(expected)
   })
