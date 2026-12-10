@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 
-import { autoRevealDraftOf, autoRevealModeOf, autoRevealDelayOf, isFreezeEnabled, parseAutoRevealDelay, toAutoRevealMinutes } from './autoReveal'
+import { autoRevealDraftOf, autoRevealModeOf, autoRevealDelayOf, isFreezeEnabled, toAutoRevealMinutes } from './autoReveal'
 import type { AutoRevealMode } from './autoReveal'
 
 describe('autoRevealModeOf', () => {
@@ -54,20 +54,6 @@ describe('isFreezeEnabled', () => {
     [Number.NaN, false],
   ] as [number | string | null | undefined, boolean][])('freeze %j → %s', (freeze, expected) => {
     expect(isFreezeEnabled(freeze)).toBe(expected)
-  })
-})
-
-describe('parseAutoRevealDelay', () => {
-  it.each([
-    ['45', 45],
-    [45, 45],
-    ['', undefined],
-    [null, undefined],
-    [undefined, undefined],
-    ['abc', undefined],
-    [Number.NaN, undefined],
-  ] as [string | number | null | undefined, number | undefined][])('%j → %s', (raw, expected) => {
-    expect(parseAutoRevealDelay(raw)).toBe(expected)
   })
 })
 

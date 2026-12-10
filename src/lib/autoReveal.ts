@@ -24,13 +24,6 @@ export function isFreezeEnabled(freezeMinutes: number | string | null | undefine
   return Number(freezeMinutes) > 0
 }
 
-/** Minutos de espera a partir del valor crudo del input; undefined si está vacío o no es un número. */
-export function parseAutoRevealDelay(raw: string | number | null | undefined): number | undefined {
-  if (raw === '' || raw == null) return undefined
-  const value = Number(raw)
-  return Number.isNaN(value) ? undefined : value
-}
-
 /** Modo y espera tal como los dejó la usuaria; se conservan juntos aunque el servidor cambie al recargar. */
 export interface AutoRevealDraft {
   mode: AutoRevealMode

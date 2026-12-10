@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { render, screen, waitFor, fireEvent } from '@testing-library/react'
+import { render, screen, waitFor, fireEvent, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { QueryClientProvider } from '@tanstack/react-query'
 import { MemoryRouter, Routes, Route } from 'react-router-dom'
@@ -7,7 +7,7 @@ import { http, HttpResponse, delay } from 'msw'
 import { server } from '@/mocks/server'
 import { createTestQueryClient } from '@/test/renderWithProviders'
 import { setAccessToken, clearAccessToken } from '@/lib/tokenStore'
-import { mockCurrentUser, mockContests } from '@/mocks/data'
+import { mockCurrentUser, mockContests, mockGroupDetails } from '@/mocks/data'
 import { ContestFormPage } from './ContestFormPage'
 
 vi.mock('@/hooks/useContestSession', () => ({
@@ -125,6 +125,39 @@ describe('ContestFormPage', () => {
     expect(await screen.findByDisplayValue('Competencia Semanal #12')).toBeInTheDocument()
   })
 
+  it('muestra el estado y la cuenta regresiva al editar una competencia en curso', async () => {
+    const contest = mockContests.find((c) => c.id === 'contest-2')
+    const endTime = new Date(Date.now() + 3 * 3_600_000 + 30_000).toISOString()
+    server.use(
+      http.get('http://localhost:8080/api/groups/:groupId/contests/:contestId', () =>
+        HttpResponse.json({ ...contest, status: 'ACTIVE', endTime }),
+      ),
+    )
+
+    renderEdit('group-1', 'contest-2')
+
+    expect(await screen.findByText('En curso')).toBeInTheDocument()
+    expect(screen.getByText('Termina en')).toBeInTheDocument()
+    expect(screen.getByText(/^03:00:\d{2}$/)).toBeInTheDocument()
+  })
+
+  it('no muestra estado al crear', async () => {
+    renderCreate()
+
+    await screen.findByRole('textbox', { name: /nombre/i })
+
+    expect(screen.queryByText('En curso')).not.toBeInTheDocument()
+  })
+
+  it('muestra el resumen con los botones de acción', async () => {
+    renderCreate()
+
+    const summary = await screen.findByRole('complementary', { name: 'Resumen' })
+
+    expect(within(summary).getByRole('button', { name: 'Cancelar' })).toBeInTheDocument()
+    expect(within(summary).getByRole('button', { name: 'Crear competencia' })).toBeInTheDocument()
+  })
+
   it('shows validation error on empty name submit', async () => {
     const user = userEvent.setup()
     renderCreate()
@@ -154,6 +187,59 @@ describe('ContestFormPage', () => {
     })
   })
 
+  describe('sin liderazgo del grupo', () => {
+    const originalRole = mockCurrentUser.role
+
+    beforeEach(() => {
+      mockCurrentUser.role = 'COACH'
+      server.use(
+        http.get('http://localhost:8080/api/groups/:groupId', () =>
+          HttpResponse.json({
+            ...mockGroupDetails['group-1'],
+            userMembership: { isMember: true, role: 'MEMBER', joinedAt: '2024-09-01T12:00:00Z' },
+          }),
+        ),
+      )
+    })
+
+    afterEach(() => {
+      mockCurrentUser.role = originalRole
+    })
+
+    it.each([
+      ['crear', renderCreate],
+      ['editar', renderEdit],
+    ])('no deja %s competencias y ofrece volver al grupo', async (action, renderForm) => {
+      renderForm()
+
+      expect(await screen.findByText(`No tienes permiso para ${action} competencias en este grupo.`)).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: 'Volver al grupo' })).toBeInTheDocument()
+      expect(screen.queryByRole('textbox', { name: /nombre/i })).not.toBeInTheDocument()
+    })
+  })
+
+  it('explica que la modalidad no se puede cambiar si ya hay equipos registrados', async () => {
+    const user = userEvent.setup()
+    server.use(
+      http.put('http://localhost:8080/api/groups/:groupId/contests/:contestId', () =>
+        HttpResponse.json({ error: 'CONTEST_HAS_TEAM_REGISTRATIONS', message: 'x' }, { status: 409 }),
+      ),
+    )
+    renderEdit('group-1', 'contest-2')
+
+    await user.type(await screen.findByRole('textbox', { name: /nombre/i }), ' editada')
+    await user.click(screen.getByRole('button', { name: 'Guardar cambios' }))
+
+    await waitFor(() => {
+      expect(mockToast).toHaveBeenCalledWith(
+        expect.objectContaining({
+          title: 'No se puede cambiar la modalidad',
+          description: 'Ya hay equipos registrados en esta competencia.',
+        }),
+      )
+    })
+  })
+
   describe('gestión de colores', () => {
     beforeEach(() => {
       mockContests.splice(0, mockContests.length, ...structuredClone(initialContests))
@@ -167,7 +253,7 @@ describe('ContestFormPage', () => {
     it('lista los problemas con su color guardado y blanco para el que no tiene', async () => {
       renderEdit('group-1', 'contest-2')
 
-      expect(await screen.findByRole('heading', { name: 'Gestión de colores' })).toBeInTheDocument()
+      expect(await screen.findByRole('heading', { name: 'Colores de los globos' })).toBeInTheDocument()
       expect(screen.getByRole('button', { name: 'Color del problema A' })).toHaveTextContent('#e11d48')
       expect(screen.getByRole('button', { name: 'Color del problema B' })).toHaveTextContent('#2563eb')
       expect(screen.getByRole('button', { name: 'Color del problema C' })).toHaveTextContent('#ffffff')
@@ -180,7 +266,7 @@ describe('ContestFormPage', () => {
 
       await screen.findByRole('textbox', { name: /nombre/i })
 
-      expect(screen.queryByRole('heading', { name: 'Gestión de colores' })).not.toBeInTheDocument()
+      expect(screen.queryByRole('heading', { name: 'Colores de los globos' })).not.toBeInTheDocument()
     })
 
     it('no muestra la sección cuando la competencia no tiene problemas', async () => {
@@ -188,7 +274,7 @@ describe('ContestFormPage', () => {
 
       await screen.findByDisplayValue('Competencia Semanal #12')
 
-      expect(screen.queryByRole('heading', { name: 'Gestión de colores' })).not.toBeInTheDocument()
+      expect(screen.queryByRole('heading', { name: 'Colores de los globos' })).not.toBeInTheDocument()
     })
 
     it('manda color solo en el problema cambiado y omite la clave en los demás', async () => {
@@ -402,7 +488,7 @@ describe('ContestFormPage', () => {
       )
       renderEdit('group-1', 'contest-2')
 
-      expect(await screen.findByRole('heading', { name: 'Gestión de colores' })).toBeInTheDocument()
+      expect(await screen.findByRole('heading', { name: 'Colores de los globos' })).toBeInTheDocument()
       expect(screen.getByRole('button', { name: 'Color del problema A' })).toBeDisabled()
       expect(
         screen.getByText('La competencia está bloqueada: desbloquéala para cambiar los colores de los globos.'),
@@ -412,7 +498,7 @@ describe('ContestFormPage', () => {
     it('deshabilita los colores y explica por qué en una competencia finalizada', async () => {
       renderEdit('group-1', 'contest-3')
 
-      expect(await screen.findByRole('heading', { name: 'Gestión de colores' })).toBeInTheDocument()
+      expect(await screen.findByRole('heading', { name: 'Colores de los globos' })).toBeInTheDocument()
       expect(screen.getByRole('button', { name: 'Color del problema A' })).toBeDisabled()
       expect(
         screen.getByText('No se pueden cambiar los problemas de una competencia finalizada, por eso tampoco sus colores.'),
@@ -432,7 +518,7 @@ describe('ContestFormPage', () => {
       fireEvent.change(screen.getByLabelText(/fecha y hora de fin/i), { target: { value: '2027-06-01T12:00' } })
     }
 
-    it('envía allowLateRegistration en true al crear con el checkbox marcado', async () => {
+    it('envía allowLateRegistration en true al crear con el interruptor activado', async () => {
       // Arrange
       const user = userEvent.setup()
       const bodies = recordPostBodies()
@@ -440,7 +526,7 @@ describe('ContestFormPage', () => {
       await fillCreateForm(user)
 
       // Act
-      await user.click(screen.getByRole('checkbox', { name: /permitir inscripción tardía/i }))
+      await user.click(screen.getByRole('switch', { name: /permitir inscripción tardía/i }))
       await user.click(screen.getByRole('button', { name: 'Crear competencia' }))
 
       // Assert
@@ -477,7 +563,7 @@ describe('ContestFormPage', () => {
       renderEdit('group-1', 'contest-2')
 
       // Assert
-      expect(await screen.findByRole('checkbox', { name: /permitir inscripción tardía/i })).toBeChecked()
+      expect(await screen.findByRole('switch', { name: /permitir inscripción tardía/i })).toBeChecked()
     })
 
     it('permite activarlo con la competencia en curso y manda solo ese campo', async () => {
@@ -485,11 +571,11 @@ describe('ContestFormPage', () => {
       const user = userEvent.setup()
       const bodies = recordPutBodies()
       renderEdit('group-1', 'contest-2')
-      const checkbox = await screen.findByRole('checkbox', { name: /permitir inscripción tardía/i })
-      expect(checkbox).toBeEnabled()
+      const lateSwitch = await screen.findByRole('switch', { name: /permitir inscripción tardía/i })
+      expect(lateSwitch).toBeEnabled()
 
       // Act
-      await user.click(checkbox)
+      await user.click(lateSwitch)
       await user.click(screen.getByRole('button', { name: 'Guardar cambios' }))
 
       // Assert
@@ -502,7 +588,7 @@ describe('ContestFormPage', () => {
     it('queda deshabilitado en una competencia finalizada y explica por qué', async () => {
       renderEdit('group-1', 'contest-3')
 
-      expect(await screen.findByRole('checkbox', { name: /permitir inscripción tardía/i })).toBeDisabled()
+      expect(await screen.findByRole('switch', { name: /permitir inscripción tardía/i })).toBeDisabled()
       expect(screen.getByText('La competencia ya finalizó: la inscripción tardía no aplica.')).toBeInTheDocument()
     })
   })
@@ -624,7 +710,7 @@ describe('ContestFormPage', () => {
       if (!contest) throw new Error('contest-2 missing from mocks')
       contest.autoRevealMinutes = 30
       const bodies = conflictOnFirstPut()
-      reloadAfterFirstGet((base) => ({ ...base, autoRevealMinutes: null }))
+      reloadAfterFirstGet((base) => ({ ...base, autoRevealMinutes: null, penalty: 35 }))
       renderEdit('group-1', 'contest-2')
       const delayInput = await screen.findByLabelText('Minutos de espera')
 
@@ -635,6 +721,7 @@ describe('ContestFormPage', () => {
       await waitFor(() => {
         expect(mockToast).toHaveBeenCalledWith(expect.objectContaining({ title: 'La competencia cambió' }))
       })
+      await waitFor(() => expect(screen.getByLabelText('Penalización')).toHaveValue(35))
       await user.click(screen.getByRole('button', { name: 'Guardar cambios' }))
 
       // Assert
