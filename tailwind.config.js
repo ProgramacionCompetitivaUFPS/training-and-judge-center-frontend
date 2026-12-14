@@ -39,6 +39,7 @@ export default {
         mono: ['JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono', 'Courier New', 'monospace'],
       },
       fontSize: {
+        xs: ['max(0.75rem, 12px)', { lineHeight: '1rem' }],
         md: '1rem',
       },
       fontWeight: {
