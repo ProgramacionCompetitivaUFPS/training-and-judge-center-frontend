@@ -13,6 +13,7 @@ import { usePaginationHandlers } from '@/hooks/usePaginationHandlers'
 import { PROGRAMMING_LANGUAGES, PATHS } from '@/lib/constants'
 import { cn, localDayStartIso } from '@/lib/utils'
 import type { MySubmissionsParams, SubmissionListItem, SubmissionStatus, SubmissionLanguage } from '@/types/submission'
+import { PageTitle } from '@/components/ui'
 
 const VERDICT_OPTIONS: { value: string; label: string }[] = [
   { value: 'ALL', label: 'Todos' },
@@ -121,7 +122,7 @@ export function SubmissionsPage() {
     <AppLayout breadcrumbs={[{ label: 'Mis Envíos' }]}>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-extrabold text-neutral-text-primary">Mis Envíos</h1>
+          <PageTitle>Mis Envíos</PageTitle>
           <p className="text-sm text-neutral-text-muted mt-1">
             Historial de todas tus soluciones enviadas
           </p>

@@ -49,6 +49,7 @@ import { ApiClientError } from '@/lib/errors'
 import { getErrorMessage } from '@/lib/errorMessages'
 import type { AdminUserListParams, User, UserRole, UserStatus } from '@/types/user'
 import { Search, MoreVertical, ArrowUp, ArrowDown, UserX, Pencil } from 'lucide-react'
+import { PageTitle } from '@/components/ui'
 
 const SORT_OPTIONS: { value: string; label: string; sortBy: AdminUserListParams['sortBy']; sortOrder: 'asc' | 'desc' }[] = [
   { value: 'name-asc', label: 'Nombre (A-Z)', sortBy: 'name', sortOrder: 'asc' },
@@ -431,7 +432,7 @@ export function UsersListPage() {
   return (
     <AppLayout breadcrumbs={[{ label: 'Usuarios' }]}>
       <div className="space-y-6">
-        <h1 className="text-2xl font-bold text-neutral-text-primary">Gestión de Usuarios</h1>
+        <PageTitle>Gestión de Usuarios</PageTitle>
 
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">

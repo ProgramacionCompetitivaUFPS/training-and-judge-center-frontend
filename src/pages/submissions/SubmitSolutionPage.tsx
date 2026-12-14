@@ -2,7 +2,7 @@ import React, { Suspense, useState, useRef, useMemo, useEffect, useCallback } fr
 import { useParams, useSearchParams, Link } from 'react-router-dom'
 import { Send, Upload, FileText, Clock, HardDrive, Lightbulb, UploadIcon, X } from 'lucide-react'
 import { AppLayout } from '@/components/layout'
-import { Button, Card, CardContent, CardHeader, CardTitle, Badge } from '@/components/ui'
+import { Button, Card, CardContent, CardHeader, CardTitle, Badge, PageTitle } from '@/components/ui'
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/Select'
 import { SearchSelect } from '@/components/ui/SearchSelect'
 import { SubmissionStatusBadge } from '@/components/features/SubmissionStatusBadge'
@@ -715,7 +715,7 @@ export function SubmitSolutionPage() {
   return (
     <AppLayout breadcrumbs={breadcrumbs}>
       <div className="space-y-6">
-        <h1 className="text-2xl font-semibold text-neutral-text-primary">Enviar solución</h1>
+        <PageTitle>Enviar solución</PageTitle>
 
         {/* Main grid: left panel (selectors) + right panel (code area) */}
         <div className="grid grid-cols-1 lg:grid-cols-[340px_1fr] gap-6">

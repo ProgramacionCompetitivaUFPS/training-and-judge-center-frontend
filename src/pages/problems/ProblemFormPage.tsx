@@ -3,7 +3,7 @@ import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { FileText, Info, Timer, Tags, Settings, Upload, Plus, Trash2, Languages, HelpCircle } from 'lucide-react'
 import { AppLayout } from '@/components/layout'
-import { Button, Input, Card, CardContent, UploadProgressBar } from '@/components/ui'
+import { Button, Input, Card, CardContent, UploadProgressBar, PageTitle } from '@/components/ui'
 import { FormSection } from '@/components/patterns/FormSection'
 import { Textarea } from '@/components/ui/Textarea'
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/Select'
@@ -340,7 +340,7 @@ function CreateForm({ onSubmit, onImport, isSubmitting, isImporting, onCancel, u
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
       <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <h1 className="text-2xl font-extrabold text-neutral-text-primary">Crear problema</h1>
+        <PageTitle>Crear problema</PageTitle>
         <div className="flex flex-wrap gap-2">
           <input ref={fileInputRef} type="file" accept=".zip" className="hidden" onChange={handleFileChange} />
           <Button
@@ -518,7 +518,7 @@ function EditForm({ problem, onSubmit, isSubmitting, onCancel }: Readonly<EditFo
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-extrabold text-neutral-text-primary">Editar problema</h1>
+        <PageTitle>Editar problema</PageTitle>
         <div className="flex gap-2">
           <Button type="button" variant="outline" onClick={onCancel}>Cancelar</Button>
           <Button type="submit" variant="primary" isLoading={isSubmitting}>Guardar</Button>

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { Clock } from 'lucide-react'
 import { AppLayout } from '@/components/layout'
-import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui'
+import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem, PageTitle } from '@/components/ui'
 import { Skeleton } from '@/components/ui'
 import { PaginationControls, PaginationSummary } from '@/components/ui/Pagination'
 import { ContestStatusBadge } from '@/components/features/ContestStatusBadge'
@@ -104,7 +104,7 @@ export function ContestStandingsPage() {
           {/* Header */}
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <h1 className="text-2xl font-extrabold text-neutral-text-primary">Tabla de Posiciones</h1>
+              <PageTitle>Tabla de Posiciones</PageTitle>
               {data && <ContestStatusBadge status={data.contest.status} />}
               {isRealtimeView && <StandingsRealtimeBadge />}
             </div>

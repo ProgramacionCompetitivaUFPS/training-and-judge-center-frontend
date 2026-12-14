@@ -22,6 +22,7 @@ import { createGroupSchema, type CreateGroupFormData } from '@/lib/schemas/group
 import { ROUTES, PATHS } from '@/lib/constants'
 import type { GroupVisibility, GroupJoinPolicy } from '@/types/group'
 import { getErrorMessage } from '@/lib/errorMessages'
+import { PageTitle } from '@/components/ui'
 
 export function GroupFormPage() {
   const { id } = useParams<{ id: string }>()
@@ -131,9 +132,9 @@ export function GroupFormPage() {
       <form onSubmit={handleSubmit(onSubmit)}>
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h1 className="text-2xl font-extrabold text-neutral-text-primary">
+            <PageTitle>
               {isEdit ? 'Configuración del grupo' : 'Crear grupo'}
-            </h1>
+            </PageTitle>
             <p className="text-sm text-neutral-text-muted mt-1">
               {isEdit ? 'Modifica la configuración del grupo' : 'Configura un nuevo grupo de entrenamiento'}
             </p>

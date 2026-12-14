@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { FileCode2, Filter, Plus, Search } from 'lucide-react'
 import { AppLayout } from '@/components/layout'
-import { Badge, RowLink, LinkTableRow } from '@/components/ui'
+import { Badge, RowLink, LinkTableRow, PageTitle } from '@/components/ui'
 import { EmptyState } from '@/components/patterns'
 import { TagFilterChips } from '@/components/features/TagFilterChips'
 import { Button } from '@/components/ui/Button'
@@ -86,7 +86,7 @@ export function ProblemsPage() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-extrabold text-neutral-text-primary">Problemas</h1>
+            <PageTitle>Problemas</PageTitle>
             <p className="text-sm text-neutral-text-muted mt-1">
               Explora y gestiona problemas de programación
             </p>

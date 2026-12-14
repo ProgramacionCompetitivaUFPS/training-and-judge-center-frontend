@@ -1,7 +1,7 @@
 import { ReactNode, FormEvent } from 'react'
 import { AppLayout } from '@/components/layout/AppLayout'
 import { BreadcrumbItem } from '@/components/layout/types'
-import { Button, Card, CardContent, CardHeader, CardTitle, Alert, AlertDescription } from '@/components/ui'
+import { Button, Card, CardContent, CardHeader, CardTitle, Alert, AlertDescription, PageTitle } from '@/components/ui'
 import { Save, X, Loader2 } from 'lucide-react'
 
 interface EntityFormPageProps {
@@ -80,9 +80,9 @@ function FormLayout({
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-extrabold text-neutral-text-primary mb-2">
+        <PageTitle className="mb-2">
           {title}
-        </h1>
+        </PageTitle>
         {description && (
           <p className="text-neutral-text-muted">{description}</p>
         )}

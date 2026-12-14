@@ -25,6 +25,7 @@ import { usePaginationHandlers } from '@/hooks/usePaginationHandlers'
 import { cn } from '@/lib/utils'
 import { ROUTES, PATHS } from '@/lib/constants'
 import type { GroupListParams, GroupListItem, MyGroupItem, MyGroupsParams } from '@/types/group'
+import { PageTitle } from '@/components/ui'
 
 const JOIN_POLICY_LABELS: Record<string, string> = {
   OPEN: 'Abierto',
@@ -137,7 +138,7 @@ export function GroupsPage() {
       <div className="space-y-6">
         <div className="flex items-start justify-between">
           <div>
-            <h1 className="text-2xl font-extrabold text-neutral-text-primary mb-1">Grupos</h1>
+            <PageTitle className="mb-1">Grupos</PageTitle>
             <p className="text-sm text-neutral-text-muted">Explora grupos de entrenamiento o gestiona los tuyos</p>
           </div>
           {isCoachOrAdmin && (

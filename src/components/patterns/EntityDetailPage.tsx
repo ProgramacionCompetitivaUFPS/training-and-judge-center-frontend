@@ -1,7 +1,7 @@
 import { ReactNode } from 'react'
 import { AppLayout } from '@/components/layout/AppLayout'
 import { BreadcrumbItem } from '@/components/layout/types'
-import { Button, Card, CardContent, CardHeader, CardTitle, Badge, Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui'
+import { Button, Card, CardContent, CardHeader, CardTitle, Badge, Tabs, TabsContent, TabsList, TabsTrigger, PageTitle } from '@/components/ui'
 import { Edit, Trash2, MoreVertical, Loader2 } from 'lucide-react'
 import {
   DropdownMenu,
@@ -41,9 +41,9 @@ function DetailHeader({ title, subtitle, badges }: DetailHeaderProps) {
   return (
     <div className="min-w-0 flex-1">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-2">
-        <h1 className="text-2xl font-extrabold text-neutral-text-primary">
+        <PageTitle>
           {title}
-        </h1>
+        </PageTitle>
         {badges && badges.length > 0 && (
           <div className="flex items-center gap-2">
             {badges.map((badge, index) => (

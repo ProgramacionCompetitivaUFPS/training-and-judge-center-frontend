@@ -2,7 +2,7 @@ import React, { Suspense, useState } from 'react'
 import { useParams, useNavigate, useLocation, Link } from 'react-router-dom'
 import { Clock, HardDrive, Calendar, Code2, Eye, EyeOff, Download, ArrowLeft, RefreshCw, Puzzle, Terminal } from 'lucide-react'
 import { AppLayout } from '@/components/layout'
-import { Badge, Button, Card, CardContent, CardHeader, CardTitle } from '@/components/ui'
+import { Badge, Button, Card, CardContent, CardHeader, CardTitle, PageTitle } from '@/components/ui'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { SubmissionStatusBadge } from '@/components/features/SubmissionStatusBadge'
 import { CodeViewer } from '@/components/features/CodeViewer'
@@ -133,9 +133,9 @@ export function SubmissionDetailPage() {
           <div className="min-w-0">
             <div className="flex items-center gap-3 mb-2">
               <SubmissionStatusBadge status={submission.status} />
-              <h1 className="text-2xl font-semibold text-neutral-text-primary">
+              <PageTitle>
                 Envío #{submission.id.slice(0, 8)}
-              </h1>
+              </PageTitle>
             </div>
             <div className="flex flex-wrap items-center gap-x-2 text-sm text-neutral-text-muted">
               <span>Problema:</span>

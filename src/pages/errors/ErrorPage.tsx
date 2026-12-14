@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { ArrowLeft, Home, ServerCrash } from 'lucide-react'
 import { AppLayout } from '@/components/layout/AppLayout'
-import { Button } from '@/components/ui'
+import { Button, PageTitle } from '@/components/ui'
 import { ROUTES } from '@/lib/constants'
 
 interface ErrorPageProps {
@@ -15,7 +15,7 @@ export function ErrorPage({ message }: ErrorPageProps) {
     <AppLayout>
       <div className="flex flex-col items-center justify-center text-center py-20 px-4">
         <ServerCrash className="h-16 w-16 text-brand-primary mb-4" />
-        <h1 className="text-2xl font-bold text-neutral-text-primary">Algo salió mal</h1>
+        <PageTitle>Algo salió mal</PageTitle>
         <p className="mt-2 max-w-md text-sm text-neutral-text-muted">
           {message ?? 'No se pudo cargar la página. Intenta de nuevo o vuelve al inicio.'}
         </p>

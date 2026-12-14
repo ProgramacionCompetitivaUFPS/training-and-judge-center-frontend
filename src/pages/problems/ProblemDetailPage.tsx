@@ -7,6 +7,7 @@ import {
   DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator,
   UploadProgressBar,
   RotatingStatus,
+  PageTitle,
 } from '@/components/ui'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { CopyButton } from '@/components/features/CopyButton'
@@ -957,9 +958,9 @@ function ProblemTitle({ problem, route, isContestContext, canSeeManagement }: Re
   return (
     <div className="min-w-0">
       <div className="flex items-center gap-3 mb-1 flex-wrap">
-        <h1 className="text-2xl font-extrabold text-neutral-text-primary">
+        <PageTitle>
           {isContestContext && route.letter && `${route.letter.toUpperCase()}. `}{problem.title}
-        </h1>
+        </PageTitle>
         {!isContestContext && canSeeManagement && (
           <>
             <Badge variant={problem.status === 'PUBLISHED' ? 'success' : 'default'}>

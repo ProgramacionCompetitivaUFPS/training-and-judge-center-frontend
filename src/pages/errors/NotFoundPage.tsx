@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { ArrowLeft, Home } from 'lucide-react'
 import { AppLayout } from '@/components/layout/AppLayout'
-import { Button } from '@/components/ui'
+import { Button, PageTitle } from '@/components/ui'
 import { ROUTES } from '@/lib/constants'
 
 /**
@@ -16,7 +16,7 @@ export function NotFoundPage() {
     <AppLayout>
       <div className="flex flex-col items-center justify-center text-center py-20 px-4">
         <p className="text-7xl font-extrabold text-brand-primary tracking-tight">404</p>
-        <h1 className="mt-4 text-2xl font-bold text-neutral-text-primary">Página no encontrada</h1>
+        <PageTitle className="mt-4">Página no encontrada</PageTitle>
         <p className="mt-2 max-w-md text-sm text-neutral-text-muted">
           La página que buscas no existe o no está disponible para tu cuenta.
         </p>
