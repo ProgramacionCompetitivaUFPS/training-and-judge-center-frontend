@@ -17,7 +17,7 @@ const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
       aria-checked={checked}
       onClick={() => onCheckedChange(!checked)}
       className={cn(
-        'inline-flex h-7 w-12 shrink-0 items-center rounded-pill p-[3px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
+        'inline-flex h-7 w-12 shrink-0 items-center rounded-pill p-[0.1875rem] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
         checked ? 'bg-brand-primary' : 'bg-neutral-text-muted',
         className
       )}
@@ -25,7 +25,7 @@ const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
       <span
         aria-hidden="true"
         className={cn(
-          'h-[22px] w-[22px] rounded-pill bg-neutral-surface transition-transform',
+          'h-[1.375rem] w-[1.375rem] rounded-pill bg-neutral-surface transition-transform',
           checked && 'translate-x-5'
         )}
       />
