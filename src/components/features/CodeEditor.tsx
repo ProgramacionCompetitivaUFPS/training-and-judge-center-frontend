@@ -4,6 +4,7 @@ import { cpp } from '@codemirror/lang-cpp'
 import { java } from '@codemirror/lang-java'
 import { python } from '@codemirror/lang-python'
 import { codeModeOf, type CodeMode } from '@/lib/constants'
+import { THEME_COLORS } from '@/lib/themeColors'
 
 interface CodeEditorProps {
   value: string
@@ -18,8 +19,7 @@ const MODE_EXTENSIONS: Record<CodeMode, () => Extension> = { cpp, java, python }
 const theme = EditorView.theme({
   '&': { fontSize: '14px', backgroundColor: 'transparent' },
   '.cm-content': { fontFamily: '"JetBrains Mono", ui-monospace, monospace', minHeight: '400px' },
-  // #e2e8f0 = neutral.border in tailwind.config.js
-  '.cm-gutters': { backgroundColor: 'transparent', borderRight: '1px solid #e2e8f0' },
+  '.cm-gutters': { backgroundColor: 'transparent', borderRight: `1px solid ${THEME_COLORS.neutral.border}` },
   '&.cm-focused': { outline: 'none' },
 })
 

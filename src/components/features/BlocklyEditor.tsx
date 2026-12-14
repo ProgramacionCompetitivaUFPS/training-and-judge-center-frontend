@@ -237,20 +237,7 @@ const BlocklyEditor = forwardRef<BlocklyEditorHandle, BlocklyEditorProps>(
 
     if (initError) {
       return (
-        <div
-          style={{
-            minHeight: 480,
-            width: '100%',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            border: '1px solid #e5e7eb',
-            borderRadius: 8,
-            backgroundColor: '#fef2f2',
-            color: '#991b1b',
-            padding: 24,
-          }}
-        >
+        <div className="flex min-h-[480px] w-full items-center justify-center rounded-md border border-neutral-border bg-status-error/10 p-6 text-status-error">
           {initError}
         </div>
       )
