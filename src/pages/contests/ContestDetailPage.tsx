@@ -408,7 +408,7 @@ function ContestTitle({ contest }: Readonly<{ contest: ContestDetailData }>) {
 function ParticipantsStat({ count }: Readonly<{ count: number }>) {
   return (
     <div>
-      <p className="text-[10px] uppercase tracking-widest font-semibold text-neutral-text-muted leading-none mb-1">Participantes</p>
+      <p className="text-2xs uppercase tracking-widest font-semibold text-neutral-text-muted leading-none mb-1">Participantes</p>
       <p className="text-lg font-extrabold text-neutral-text-primary">{count}</p>
     </div>
   )
@@ -426,7 +426,7 @@ function MyStandingCard({ standing, participantCount }: Readonly<{ standing: Sta
   return (
     <Card>
       <CardContent className="pt-5">
-        <p className="text-[10px] font-semibold text-neutral-text-muted uppercase tracking-widest mb-3">Tu posición actual</p>
+        <p className="text-2xs font-semibold text-neutral-text-muted uppercase tracking-widest mb-3">Tu posición actual</p>
         <div className="flex items-baseline gap-1.5 mb-3">
           <span className="text-3xl font-extrabold text-brand-primary tracking-tight">#{standing.rank}</span>
           <span className="text-sm text-neutral-text-muted font-medium">/ {participantCount}</span>
@@ -711,7 +711,7 @@ function ActiveContestView({ view, myStanding, onCountdownEnd }: Readonly<{
           <div className="flex items-center gap-2.5">
             <Clock className="h-4 w-4 text-brand-primary flex-shrink-0" />
             <div>
-              <p className="text-[10px] uppercase tracking-widest font-semibold text-neutral-text-muted leading-none mb-1">Tiempo restante</p>
+              <p className="text-2xs uppercase tracking-widest font-semibold text-neutral-text-muted leading-none mb-1">Tiempo restante</p>
               <ContestCountdown targetTime={contest.endTime} onComplete={onCountdownEnd} />
             </div>
           </div>
@@ -966,7 +966,7 @@ function FinishedContestView({ view }: Readonly<{ view: ContestViewProps }>) {
           <div className="flex items-center gap-2.5">
             <Flag className="h-4 w-4 text-neutral-text-muted flex-shrink-0" />
             <div>
-              <p className="text-[10px] uppercase tracking-widest font-semibold text-neutral-text-muted leading-none mb-1">Finalizado</p>
+              <p className="text-2xs uppercase tracking-widest font-semibold text-neutral-text-muted leading-none mb-1">Finalizado</p>
               <p className="text-sm font-semibold text-neutral-text-primary">{formatDateTz(contest.endTime, { short: true })}</p>
             </div>
           </div>

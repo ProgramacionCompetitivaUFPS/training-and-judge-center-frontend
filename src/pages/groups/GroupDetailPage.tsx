@@ -593,7 +593,7 @@ function LeadsCard({ leads }: Readonly<{ leads: GroupData['leads'] }>) {
                 <p className="font-medium text-sm text-neutral-text-primary">{l.name}</p>
                 <p className="text-xs text-neutral-text-muted">@{l.nickname}</p>
               </RowLink>
-              <Badge variant="warning" className="ml-auto text-[10px]">Líder</Badge>
+              <Badge variant="warning" className="ml-auto text-2xs">Líder</Badge>
             </div>
           ))}
         </div>

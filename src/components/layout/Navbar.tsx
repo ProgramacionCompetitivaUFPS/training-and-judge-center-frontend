@@ -91,7 +91,7 @@ export function Navbar({ onMenuClick, showMenuButton = true, breadcrumbs }: Navb
             className="flex-1 bg-transparent text-sm text-neutral-text-primary placeholder:text-neutral-text-muted outline-none min-w-0"
           />
           {/* TODO(frontend): el atajo "/" es solo visual, falta el keydown listener global que enfoque el input */}
-          <kbd className="text-[10px] px-1 py-0.5 rounded border border-black/10 text-neutral-text-muted">/</kbd>
+          <kbd className="text-2xs px-1 py-0.5 rounded border border-black/10 text-neutral-text-muted">/</kbd>
         </form>
 
         <div className="flex items-center gap-2 ml-auto shrink-0">

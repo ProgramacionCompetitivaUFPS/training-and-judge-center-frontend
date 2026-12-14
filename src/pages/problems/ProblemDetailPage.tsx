@@ -675,11 +675,11 @@ function MetadataCard({ problem }: Readonly<{ problem: ProblemDetail }>) {
         <MetadataRow icon={HardDrive} label="Memoria" value={problem.memoryLimit ? `${problem.memoryLimit} MiB` : 'No definido'} />
         {problem.languageOverrides.length > 0 && (
           <div className="pt-2 mt-2 border-t border-neutral-border">
-            <p className="text-[10px] font-bold text-neutral-text-muted uppercase tracking-wider mb-2">Overrides por lenguaje</p>
+            <p className="text-2xs font-bold text-neutral-text-muted uppercase tracking-wider mb-2">Overrides por lenguaje</p>
             <div className="space-y-1.5">
               {problem.languageOverrides.map((lo) => (
                 <div key={lo.language} className="flex items-center justify-between text-xs">
-                  <Badge variant="outline" className="text-[10px] py-0">{lo.language}</Badge>
+                  <Badge variant="outline" className="text-2xs py-0">{lo.language}</Badge>
                   <span className="text-neutral-text-muted font-mono">
                     {[lo.timeLimit && `${lo.timeLimit}ms`, lo.memoryLimit && `${lo.memoryLimit}MiB`].filter(Boolean).join(' / ')}
                   </span>
@@ -705,7 +705,7 @@ function verdictBarColor(verdict: string) {
 function VerdictDistribution({ distribution, total }: Readonly<{ distribution: NonNullable<Statistics['verdictDistribution']>; total: number }>) {
   return (
     <div className="pt-3 border-t border-neutral-border">
-      <h4 className="text-[10px] font-bold text-neutral-text-muted uppercase tracking-wider mb-2">Veredictos</h4>
+      <h4 className="text-2xs font-bold text-neutral-text-muted uppercase tracking-wider mb-2">Veredictos</h4>
       <div className="space-y-1.5">
         {distribution.map((v) => {
           const config = SUBMISSION_STATUS_CONFIG[v.verdict as keyof typeof SUBMISSION_STATUS_CONFIG]
@@ -739,15 +739,15 @@ function StatsCard({ stats, uniqueUsers }: Readonly<{ stats: Statistics; uniqueU
         <div className="grid grid-cols-3 gap-2 text-center">
           <div>
             <div className="text-lg font-bold text-neutral-text-primary">{stats.totalSubmissions}</div>
-            <div className="text-[10px] text-neutral-text-muted">Envíos</div>
+            <div className="text-2xs text-neutral-text-muted">Envíos</div>
           </div>
           <div>
             <div className="text-lg font-bold text-neutral-text-primary">{uniqueUsers.attempted}</div>
-            <div className="text-[10px] text-neutral-text-muted">Intentaron</div>
+            <div className="text-2xs text-neutral-text-muted">Intentaron</div>
           </div>
           <div>
             <div className="text-lg font-bold text-status-success">{uniqueUsers.solved}</div>
-            <div className="text-[10px] text-neutral-text-muted">Resolvieron</div>
+            <div className="text-2xs text-neutral-text-muted">Resolvieron</div>
           </div>
         </div>
 
@@ -769,7 +769,7 @@ function StatsCard({ stats, uniqueUsers }: Readonly<{ stats: Statistics; uniqueU
         {/* Acceptance by language */}
         {stats.acceptanceRateByLanguage && (
           <div className="pt-3 border-t border-neutral-border">
-            <h4 className="text-[10px] font-bold text-neutral-text-muted uppercase tracking-wider mb-2">Por lenguaje</h4>
+            <h4 className="text-2xs font-bold text-neutral-text-muted uppercase tracking-wider mb-2">Por lenguaje</h4>
             <div className="space-y-2">
               {stats.acceptanceRateByLanguage.map((lang) => {
                 const rate = lang.usersAttempted > 0 ? percentOf(lang.usersAccepted, lang.usersAttempted) : 0
@@ -1197,7 +1197,7 @@ function ProblemDetailView({ problem, slug, route, activeContest, contestGroup, 
           {tags.length > 0 && (
             <div className="flex items-center gap-2 flex-wrap">
               {tags.map((tag) => (
-                <Badge key={tag} variant="default" className="text-[10px]">{tag}</Badge>
+                <Badge key={tag} variant="default" className="text-2xs">{tag}</Badge>
               ))}
             </div>
           )}

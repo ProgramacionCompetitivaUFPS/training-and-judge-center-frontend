@@ -317,7 +317,7 @@ function LimitRow({ icon, text, hasOverride }: Readonly<{ icon: React.ReactNode;
     <div className="flex items-center gap-2 text-sm">
       {icon}
       <span className="text-neutral-text-primary">{text}</span>
-      {hasOverride && <Badge variant="outline" className="text-[10px] py-0">override</Badge>}
+      {hasOverride && <Badge variant="outline" className="text-2xs py-0">override</Badge>}
     </div>
   )
 }

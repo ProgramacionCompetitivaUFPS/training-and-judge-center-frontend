@@ -386,7 +386,7 @@ function GroupsTable({ groups }: GroupsTableProps) {
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
                         <span className="font-medium text-neutral-text-primary truncate">{group.name}</span>
-                        {group.isGlobal && <Badge variant="primary" className="text-[10px] py-0">Global</Badge>}
+                        {group.isGlobal && <Badge variant="primary" className="text-2xs py-0">Global</Badge>}
                       </div>
                       {group.description && (
                         <p className="text-xs text-neutral-text-muted truncate max-w-xs">{group.description}</p>
@@ -401,7 +401,7 @@ function GroupsTable({ groups }: GroupsTableProps) {
                   </span>
                 </TableCell>
                 <TableCell>
-                  <Badge variant={JOIN_POLICY_VARIANTS[group.joinPolicy] || 'default'} className="text-[10px]">
+                  <Badge variant={JOIN_POLICY_VARIANTS[group.joinPolicy] || 'default'} className="text-2xs">
                     {JOIN_POLICY_LABELS[group.joinPolicy]}
                   </Badge>
                 </TableCell>
@@ -410,7 +410,7 @@ function GroupsTable({ groups }: GroupsTableProps) {
                 </TableCell>
                 <TableCell>
                   {group.userRole ? (
-                    <Badge variant={group.userRole === 'LEAD' ? 'warning' : 'default'} className="text-[10px]">
+                    <Badge variant={group.userRole === 'LEAD' ? 'warning' : 'default'} className="text-2xs">
                       {group.userRole === 'LEAD' ? 'Líder' : 'Miembro'}
                     </Badge>
                   ) : (
@@ -465,7 +465,7 @@ function MyGroupsTable({ groups }: MyGroupsTableProps) {
                   </RowLink>
                 </TableCell>
                 <TableCell>
-                  <Badge variant={group.myRole === 'LEAD' ? 'warning' : 'default'} className="text-[10px]">
+                  <Badge variant={group.myRole === 'LEAD' ? 'warning' : 'default'} className="text-2xs">
                     {group.myRole === 'LEAD' ? 'Líder' : 'Miembro'}
                   </Badge>
                 </TableCell>
