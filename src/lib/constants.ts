@@ -20,7 +20,7 @@ export const DIFFICULTY_COLORS = {
   },
   hard: {
     bg: 'bg-brand-accent-muted',
-    text: 'text-brand-accent',
+    text: 'text-brand-accent-dark',
     border: 'border-brand-accent',
   },
 } as const

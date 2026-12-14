@@ -178,7 +178,7 @@ export function ContestSubmissionsPage() {
         )}
 
         {data?.contest.inFreeze && (
-          <div className="bg-status-warning/10 border border-status-warning/30 rounded-md p-3 text-sm text-status-warning">
+          <div className="bg-status-warning/10 border border-status-warning/30 rounded-md p-3 text-sm text-brand-accent-dark">
             La competencia está en periodo de congelamiento (freeze): algunos envíos muestran su veredicto como pendiente.
           </div>
         )}

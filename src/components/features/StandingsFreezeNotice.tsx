@@ -27,7 +27,7 @@ export function StandingsFreezeNotice({ realtime, awaitingReveal = false, autoRe
   }
 
   return (
-    <div role="status" className="border rounded-md p-3 text-sm bg-status-warning/10 border-status-warning/30 text-status-warning">
+    <div role="status" className="border rounded-md p-3 text-sm bg-status-warning/10 border-status-warning/30 text-brand-accent-dark">
       {noticeText(awaitingReveal, autoRevealAt)}
     </div>
   )

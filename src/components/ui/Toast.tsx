@@ -13,7 +13,7 @@ const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
       default: 'bg-neutral-surface border-neutral-border text-neutral-text-primary',
       success: 'bg-neutral-surface border-status-success text-status-success',
       error: 'bg-neutral-surface border-status-error text-status-error',
-      warning: 'bg-neutral-surface border-brand-accent text-brand-accent',
+      warning: 'bg-neutral-surface border-brand-accent text-brand-accent-dark',
     }
 
     return (

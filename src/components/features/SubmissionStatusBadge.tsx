@@ -30,7 +30,7 @@ const dotColors: Record<string, string> = {
 const textColors: Record<string, string> = {
   success: 'text-status-success',
   error: 'text-status-error',
-  warning: 'text-status-warning',
+  warning: 'text-brand-accent-dark',
   default: 'text-neutral-text-muted',
 }
 

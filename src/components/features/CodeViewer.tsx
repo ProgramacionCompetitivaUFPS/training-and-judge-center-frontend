@@ -109,7 +109,7 @@ export function CodeViewer({ code, language, className }: CodeViewerProps) {
         </pre>
       </div>
       {cut && (
-        <p className="border-t border-neutral-border px-4 py-2 text-xs text-status-warning">
+        <p className="border-t border-neutral-border px-4 py-2 text-xs text-brand-accent-dark">
           Se muestran solo las primeras {MAX_RENDERED_LINES.toLocaleString('es')} de {totalLines.toLocaleString('es')} líneas.
           «Copiar» copia el código completo.
         </p>

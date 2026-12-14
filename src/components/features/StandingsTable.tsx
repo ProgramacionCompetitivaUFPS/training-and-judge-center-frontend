@@ -61,7 +61,7 @@ function FooterCounterCell({ counter, className }: { counter: { main: number; ex
   return (
     <td title={title} className={cn(FOOT_CELL, className)}>
       {counter.main}
-      {counter.extra > 0 && <span className="font-normal text-brand-accent"> (+{counter.extra})</span>}
+      {counter.extra > 0 && <span className="font-normal text-brand-accent-dark"> (+{counter.extra})</span>}
     </td>
   )
 }
@@ -78,7 +78,7 @@ function ProblemCell({ result, post }: { result: StandingProblemResult | undefin
   if (result.status === 'ACCEPTED') {
     return (
       <>
-        <span className={cn('font-bold', post ? 'text-brand-accent' : 'text-status-success')}>
+        <span className={cn('font-bold', post ? 'text-brand-accent-dark' : 'text-status-success')}>
           +{result.attempts > 0 ? result.attempts : ''}
         </span>
         {!post && result.time !== null && (

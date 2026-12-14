@@ -1565,7 +1565,7 @@ function FilesManager({ problem, readOnly = false, testCasesWarning, autoUpload,
             </div>
           </div>
           {fileType === 'testCases' && testCasesWarning && (
-            <p className="text-xs text-status-warning flex items-center gap-1 pl-4 pb-1">
+            <p className="text-xs text-brand-accent-dark flex items-center gap-1 pl-4 pb-1">
               <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
               {testCasesWarning}
             </p>

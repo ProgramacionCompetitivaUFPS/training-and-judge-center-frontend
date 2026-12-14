@@ -129,7 +129,7 @@ function FindingList({ title, subtitle, findings, tone }: { title: string; subti
       className={tone === 'error' ? 'rounded-md border border-status-error/30 bg-status-error/5 p-3' : 'rounded-md border border-status-warning/30 bg-status-warning/5 p-3'}
       aria-label={title}
     >
-      <p className={`text-sm font-semibold ${tone === 'error' ? 'text-status-error' : 'text-status-warning'}`}>{title}</p>
+      <p className={`text-sm font-semibold ${tone === 'error' ? 'text-status-error' : 'text-brand-accent-dark'}`}>{title}</p>
       <p className="text-xs text-neutral-text-muted mb-2">{subtitle}</p>
       <ul className="space-y-2">
         {findings.map((f, i) => (

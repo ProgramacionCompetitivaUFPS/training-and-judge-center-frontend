@@ -1026,7 +1026,7 @@ function JoinRequestDialog({ groupId, open, onOpenChange, previousRequest, form 
           <DialogDescription>Puedes agregar un mensaje opcional para los líderes del grupo.</DialogDescription>
         </DialogHeader>
         {previousRequest?.status === 'REJECTED' && (
-          <div className="bg-status-warning/10 border border-status-warning/30 rounded-md p-3 text-sm text-status-warning">
+          <div className="bg-status-warning/10 border border-status-warning/30 rounded-md p-3 text-sm text-brand-accent-dark">
             Tu solicitud anterior a este grupo fue rechazada
             {previousRequest.createdAt && ` el ${formatDate(previousRequest.createdAt)}`}.
             Puedes intentarlo de nuevo.

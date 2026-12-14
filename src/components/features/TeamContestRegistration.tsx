@@ -251,7 +251,7 @@ function EligibilityNotices({ isLoading, failed, teamAlreadyRegistered, onRetry 
       )}
 
       {teamAlreadyRegistered && (
-        <p className="text-sm text-status-warning">
+        <p className="text-sm text-brand-accent-dark">
           Este equipo ya está inscrito en esta competencia sin ti. Para sumarte, alguien de la alineación
           debe cancelar la inscripción y volver a registrar al equipo contigo.
         </p>
@@ -271,16 +271,16 @@ interface SelectionHintProps {
 function SelectionHint({ eligibleCount, teamSizeMin, hasIneligibleSelected, isValidSelection, selectedCount }: Readonly<SelectionHintProps>) {
   if (eligibleCount < teamSizeMin) {
     return (
-      <p className="text-xs text-status-warning mt-1">
+      <p className="text-xs text-brand-accent-dark mt-1">
         Solo {eligibleCount} {eligibleCount === 1 ? 'miembro puede' : 'miembros pueden'} participar y la competencia exige al menos {teamSizeMin}.
       </p>
     )
   }
   if (hasIneligibleSelected) {
-    return <p className="text-xs text-status-warning mt-1">Quita a los miembros que ya no pueden participar para continuar.</p>
+    return <p className="text-xs text-brand-accent-dark mt-1">Quita a los miembros que ya no pueden participar para continuar.</p>
   }
   if (!isValidSelection && selectedCount > 0) {
-    return <p className="text-xs text-status-warning mt-1">Necesitas al menos {pluralize(teamSizeMin, 'miembro')}</p>
+    return <p className="text-xs text-brand-accent-dark mt-1">Necesitas al menos {pluralize(teamSizeMin, 'miembro')}</p>
   }
   return null
 }
