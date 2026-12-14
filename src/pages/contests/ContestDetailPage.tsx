@@ -6,6 +6,7 @@ import { AppLayout } from '@/components/layout'
 import {
   Button, Card, CardContent, CardHeader, CardTitle, Badge, SearchSelect, Input,
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter,
+  SectionLabel,
 } from '@/components/ui'
 import { ContestCountdown } from '@/components/features/ContestCountdown'
 import { ContestStatusBadge } from '@/components/features/ContestStatusBadge'
@@ -470,7 +471,7 @@ function InfoItem({ icon: Icon, label, children }: Readonly<{ icon: LucideIcon; 
         <Icon className="h-5 w-5 text-neutral-text-muted" />
       </div>
       <div>
-        <p className="text-xs font-semibold text-neutral-text-muted uppercase tracking-wider">{label}</p>
+        <SectionLabel>{label}</SectionLabel>
         {children}
       </div>
     </div>

@@ -8,6 +8,7 @@ import {
   UploadProgressBar,
   RotatingStatus,
   PageTitle,
+  SectionLabel,
 } from '@/components/ui'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { CopyButton } from '@/components/features/CopyButton'
@@ -491,14 +492,14 @@ function ExampleCard({ sample, index }: Readonly<{ sample: { name: string; input
       <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-neutral-border">
         <div className="p-4">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-semibold text-neutral-text-muted uppercase tracking-wider">Entrada</span>
+            <SectionLabel as="span">Entrada</SectionLabel>
             <CopyButton text={sample.input} label={`Copiar entrada del ejemplo ${index + 1}`} />
           </div>
           <pre className="font-mono text-sm text-neutral-text-primary whitespace-pre bg-neutral-background rounded-md p-3 overflow-x-auto">{sample.input}</pre>
         </div>
         <div className="p-4">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-semibold text-neutral-text-muted uppercase tracking-wider">Salida</span>
+            <SectionLabel as="span">Salida</SectionLabel>
             <CopyButton text={sample.output} label={`Copiar salida del ejemplo ${index + 1}`} />
           </div>
           <pre className="font-mono text-sm text-neutral-text-primary whitespace-pre bg-neutral-background rounded-md p-3 overflow-x-auto">{sample.output}</pre>

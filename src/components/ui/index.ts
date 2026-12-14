@@ -1,5 +1,6 @@
 export { Button } from './Button'
 export { PageTitle } from './PageTitle'
+export { SectionLabel } from './SectionLabel'
 export { LinkButton } from './LinkButton'
 export { RowLink } from './RowLink'
 export { LinkTableRow } from './LinkTableRow'

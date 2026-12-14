@@ -1,6 +1,6 @@
 import { useNavigate, Link } from 'react-router-dom'
 import { Users, BarChart3, FileText } from 'lucide-react'
-import { Card, CardContent, CardHeader, CardTitle, Button } from '@/components/ui'
+import { Card, CardContent, CardHeader, CardTitle, Button, SectionLabel } from '@/components/ui'
 import { formatDateTz, formatDuration, participationModeLabel } from '@/lib/utils'
 import { PATHS } from '@/lib/constants'
 import type { ContestDetail } from '@/types/contest'
@@ -113,7 +113,7 @@ export function ContestOrganizerCard({ groupId, groupName, ownerNickname }: Cont
   return (
     <Card>
       <CardContent className="pt-5 space-y-3">
-        <p className="text-xs font-semibold text-neutral-text-muted uppercase tracking-wider">Organizado por</p>
+        <SectionLabel>Organizado por</SectionLabel>
         <div className="space-y-2">
           <p className="text-sm">
             <span className="text-neutral-text-muted">Grupo: </span>
