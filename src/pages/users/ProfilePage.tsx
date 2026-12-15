@@ -12,6 +12,7 @@ import { useAuth } from '@/hooks/useAuth'
 import { ROLE_CONFIG, ROUTES } from '@/lib/constants'
 import { cn, pluralize } from '@/lib/utils'
 import type { UserRole } from '@/types/user'
+import { SectionLabel } from '@/components/ui'
 
 function getInitials(name: string): string {
   const parts = name?.trim().split(/\s+/) ?? []
@@ -184,9 +185,9 @@ function TopicChart({ stats }: { stats: { tag: string; solved: number }[] }) {
   return (
     <Card className="overflow-hidden h-full">
       <div className="flex items-center justify-between px-5 py-3 border-b border-neutral-border">
-        <p className="text-xs font-semibold text-neutral-text-muted uppercase tracking-wider">
+        <SectionLabel>
           Temáticas resueltas
-        </p>
+        </SectionLabel>
         {stats.length > 0 && (
           <span className="text-xs text-neutral-text-muted">{stats.length} temáticas</span>
         )}

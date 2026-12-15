@@ -20,6 +20,7 @@ import { RowLink } from '@/components/ui/RowLink'
 import { LinkTableRow } from '@/components/ui/LinkTableRow'
 import { cn } from '@/lib/utils'
 import type { ProblemSubmissionsParams, SubmissionOrigin, SubmissionStatus, SubmissionLanguage } from '@/types/submission'
+import { PageTitle } from '@/components/ui'
 
 const VERDICT_OPTIONS: { value: string; label: string }[] = [
   { value: 'ALL', label: 'Todos' },
@@ -246,9 +247,9 @@ export function ProblemSubmissionsPage() {
     <AppLayout breadcrumbs={breadcrumbs}>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-extrabold text-neutral-text-primary">
+          <PageTitle>
             Submissions — {problem?.title ?? slug}
-          </h1>
+          </PageTitle>
           <p className="text-sm text-neutral-text-muted mt-1">
             Todas las soluciones enviadas para este problema
           </p>

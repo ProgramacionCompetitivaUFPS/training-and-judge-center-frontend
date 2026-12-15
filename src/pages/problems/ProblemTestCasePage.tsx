@@ -2,7 +2,7 @@ import React, { Suspense, useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, ChevronLeft, ChevronRight, Copy, Download, WrapText } from 'lucide-react'
 import { AppLayout } from '@/components/layout'
-import { Badge, Button, Card, CardContent, LinkButton } from '@/components/ui'
+import { Badge, Button, Card, CardContent, LinkButton, PageTitle, SectionLabel } from '@/components/ui'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { LoadErrorBoundary } from '@/components/ui/LoadErrorBoundary'
 import { useProblemDetail, useProblemTestCases, useProblemTestCasePart, useDownloadTestCases } from '@/hooks/api/useProblems'
@@ -55,9 +55,9 @@ export function ProblemTestCasePage() {
         <div className="flex items-start justify-between gap-3 flex-wrap">
           <div className="min-w-0">
             <div className="flex items-center gap-3 flex-wrap">
-              <h1 className="text-2xl font-extrabold text-neutral-text-primary">
+              <PageTitle>
                 Caso <span className="font-mono break-all">{name}</span>
-              </h1>
+              </PageTitle>
               {valid && <Badge variant={caseKind === 'sample' ? 'primary' : 'outline'}>{KIND_LABEL[caseKind]}</Badge>}
             </div>
             <p className="text-sm text-neutral-text-muted mt-1">
@@ -208,7 +208,7 @@ function PartPanel({ slug, kind, name, part, label, fileName, sizeBytes, wrap }:
       <CardContent className="pt-5 space-y-3">
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <div>
-            <span className="text-xs font-semibold text-neutral-text-muted uppercase tracking-wider">{label}</span>
+            <SectionLabel as="span">{label}</SectionLabel>
             {typeof sizeBytes === 'number' && <span className="ml-2 text-xs text-neutral-text-muted font-mono">{formatBytes(sizeBytes)}</span>}
           </div>
           <div className="flex items-center gap-2">

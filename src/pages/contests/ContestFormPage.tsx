@@ -13,7 +13,7 @@ import { ScheduleSection } from '@/components/features/contest-form/ScheduleSect
 import { SummaryCard } from '@/components/features/contest-form/SummaryCard'
 import { AppLayout } from '@/components/layout'
 import { FormSection } from '@/components/patterns/FormSection'
-import { Button, Input, Textarea } from '@/components/ui'
+import { Button, Input, Textarea, PageTitle } from '@/components/ui'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { useContestDetail } from '@/hooks/api/useContests'
 import { useGroupDetail } from '@/hooks/api/useGroups'
@@ -42,9 +42,9 @@ function FormHeading({ isEditing, existing }: Readonly<{ isEditing: boolean; exi
     <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
       <div>
         <div className="flex items-center gap-3">
-          <h1 className="text-2xl font-extrabold text-neutral-text-primary">
+          <PageTitle>
             {isEditing ? 'Editar competencia' : 'Nueva competencia'}
-          </h1>
+          </PageTitle>
           {isEditing && existing && <ContestStatusBadge status={existing.status} />}
         </div>
         <p className="mt-1 text-sm text-neutral-text-muted">

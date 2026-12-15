@@ -4,7 +4,7 @@ import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { UsersRound, UserPlus, UserMinus, LogOut, Clock, Mail, Pencil } from 'lucide-react'
 import { AppLayout } from '@/components/layout'
-import { Button, Badge, Input } from '@/components/ui'
+import { Button, Badge, Input, PageTitle } from '@/components/ui'
 import { SearchSelect } from '@/components/ui/SearchSelect'
 import {
   Dialog,
@@ -209,7 +209,7 @@ export function TeamDetailPage() {
           <div>
             <div className="flex items-center gap-3">
               <UsersRound className="h-6 w-6 text-brand-primary" />
-              <h1 className="text-2xl font-bold text-neutral-text-primary">{team.name}</h1>
+              <PageTitle>{team.name}</PageTitle>
               {isMember && (
                 <Button
                   variant="ghost"

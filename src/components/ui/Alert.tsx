@@ -11,7 +11,7 @@ const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
     const variants = {
       default: 'bg-neutral-background border-neutral-border text-neutral-text-primary',
       success: 'bg-status-success/10 border-status-success text-status-success',
-      warning: 'bg-brand-accent-muted border-brand-accent text-brand-accent',
+      warning: 'bg-brand-accent-muted border-brand-accent text-brand-accent-dark',
       error: 'bg-status-error/10 border-status-error text-status-error',
       info: 'bg-brand-primary-muted border-brand-primary text-brand-primary',
     }

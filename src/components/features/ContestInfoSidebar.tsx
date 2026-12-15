@@ -1,6 +1,6 @@
 import { useNavigate, Link } from 'react-router-dom'
 import { Users, BarChart3, FileText } from 'lucide-react'
-import { Card, CardContent, CardHeader, CardTitle, Button } from '@/components/ui'
+import { Card, CardContent, CardHeader, CardTitle, Button, SectionLabel } from '@/components/ui'
 import { formatDateTz, formatDuration, participationModeLabel } from '@/lib/utils'
 import { PATHS } from '@/lib/constants'
 import type { ContestDetail } from '@/types/contest'
@@ -49,11 +49,11 @@ export function ContestInfoSidebar({ contest }: ContestInfoSidebarProps) {
         )}
         <div className="border-t border-neutral-border my-2" />
         <div>
-          <p className="text-[10px] font-semibold text-neutral-text-muted uppercase tracking-widest mb-1">Inicio</p>
+          <p className="text-2xs font-semibold text-neutral-text-muted uppercase tracking-widest mb-1">Inicio</p>
           <p className="text-sm font-semibold">{formatDateTz(contest.startTime)}</p>
         </div>
         <div>
-          <p className="text-[10px] font-semibold text-neutral-text-muted uppercase tracking-widest mb-1">Fin</p>
+          <p className="text-2xs font-semibold text-neutral-text-muted uppercase tracking-widest mb-1">Fin</p>
           <p className="text-sm font-semibold">{formatDateTz(contest.endTime)}</p>
         </div>
       </CardContent>
@@ -81,21 +81,21 @@ export function ContestQuickLinks({ groupId, contestId }: ContestQuickLinksProps
             className="flex flex-col items-center justify-center p-3 rounded-lg bg-neutral-background hover:bg-neutral-border/50 transition-colors"
           >
             <BarChart3 className="h-5 w-5 text-brand-primary mb-1.5" />
-            <span className="text-[10px] font-bold uppercase tracking-wider">Ranking</span>
+            <span className="text-2xs font-bold uppercase tracking-wider">Ranking</span>
           </button>
           <button
             onClick={() => navigate(PATHS.contestSubmissions(groupId, contestId))}
             className="flex flex-col items-center justify-center p-3 rounded-lg bg-neutral-background hover:bg-neutral-border/50 transition-colors"
           >
             <FileText className="h-5 w-5 text-brand-primary mb-1.5" />
-            <span className="text-[10px] font-bold uppercase tracking-wider">Envíos</span>
+            <span className="text-2xs font-bold uppercase tracking-wider">Envíos</span>
           </button>
           <button
             onClick={() => navigate(PATHS.contestParticipants(groupId, contestId))}
             className="flex flex-col items-center justify-center p-3 rounded-lg bg-neutral-background hover:bg-neutral-border/50 transition-colors"
           >
             <Users className="h-5 w-5 text-brand-primary mb-1.5" />
-            <span className="text-[10px] font-bold uppercase tracking-wider">Participantes</span>
+            <span className="text-2xs font-bold uppercase tracking-wider">Participantes</span>
           </button>
         </div>
       </CardContent>
@@ -113,7 +113,7 @@ export function ContestOrganizerCard({ groupId, groupName, ownerNickname }: Cont
   return (
     <Card>
       <CardContent className="pt-5 space-y-3">
-        <p className="text-xs font-semibold text-neutral-text-muted uppercase tracking-wider">Organizado por</p>
+        <SectionLabel>Organizado por</SectionLabel>
         <div className="space-y-2">
           <p className="text-sm">
             <span className="text-neutral-text-muted">Grupo: </span>

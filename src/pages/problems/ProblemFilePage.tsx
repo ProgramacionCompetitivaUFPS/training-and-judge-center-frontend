@@ -2,7 +2,7 @@ import React, { Suspense, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { ArrowLeft, Copy, Download, WrapText } from 'lucide-react'
 import { AppLayout } from '@/components/layout'
-import { Badge, Button, Card, CardContent, LinkButton } from '@/components/ui'
+import { Badge, Button, Card, CardContent, LinkButton, PageTitle } from '@/components/ui'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { LoadErrorBoundary } from '@/components/ui/LoadErrorBoundary'
 import { useProblemDetail, useProblemSourceFile } from '@/hooks/api/useProblems'
@@ -60,7 +60,7 @@ export function ProblemFilePage() {
         <div className="flex items-start justify-between gap-3 flex-wrap">
           <div className="min-w-0">
             <div className="flex items-center gap-3 flex-wrap">
-              <h1 className="text-2xl font-extrabold text-neutral-text-primary font-mono break-all">{title}</h1>
+              <PageTitle className="font-mono break-all">{title}</PageTitle>
               {valid && <Badge variant="outline">{FILE_TYPE_LABEL[type]}</Badge>}
               {file && <Badge variant="outline">{file.language}</Badge>}
             </div>

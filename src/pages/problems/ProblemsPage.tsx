@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { FileCode2, Filter, Plus, Search } from 'lucide-react'
 import { AppLayout } from '@/components/layout'
-import { Badge, RowLink, LinkTableRow } from '@/components/ui'
+import { Badge, RowLink, LinkTableRow, PageTitle } from '@/components/ui'
 import { EmptyState } from '@/components/patterns'
 import { TagFilterChips } from '@/components/features/TagFilterChips'
 import { Button } from '@/components/ui/Button'
@@ -86,7 +86,7 @@ export function ProblemsPage() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-extrabold text-neutral-text-primary">Problemas</h1>
+            <PageTitle>Problemas</PageTitle>
             <p className="text-sm text-neutral-text-muted mt-1">
               Explora y gestiona problemas de programación
             </p>
@@ -119,7 +119,7 @@ export function ProblemsPage() {
             <Filter className="h-4 w-4" />
             Filtros
             {activeFiltersCount > 0 && (
-              <span className="px-1.5 py-0.5 text-[10px] font-bold rounded-pill bg-brand-primary text-neutral-surface">
+              <span className="px-1.5 py-0.5 text-2xs font-bold rounded-pill bg-brand-primary text-neutral-surface">
                 {activeFiltersCount}
               </span>
             )}
@@ -289,12 +289,12 @@ function ProblemsTable({ problems, showManagementColumns }: ProblemsTableProps) 
                 <TableCell>
                   <div className="flex flex-wrap gap-1">
                     {problem.tags.slice(0, 3).map((tag) => (
-                      <Badge key={tag} variant="default" className="text-[10px]">
+                      <Badge key={tag} variant="default" className="text-2xs">
                         {tag}
                       </Badge>
                     ))}
                     {problem.tags.length > 3 && (
-                      <span className="text-[10px] text-neutral-text-muted font-medium">
+                      <span className="text-2xs text-neutral-text-muted font-medium">
                         +{problem.tags.length - 3}
                       </span>
                     )}

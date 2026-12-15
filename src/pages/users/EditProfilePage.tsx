@@ -42,6 +42,7 @@ import { ApiClientError } from '@/lib/errors'
 import { getErrorMessage } from '@/lib/errorMessages'
 import { ROUTES } from '@/lib/constants'
 import { getCountryOptions, type Country } from '@/lib/countries'
+import { PageTitle } from '@/components/ui'
 
 function scrollToPasswordSection() {
   const section = document.getElementById('password-section')
@@ -57,7 +58,7 @@ export function EditProfilePage() {
   return (
     <AppLayout breadcrumbs={[{ label: 'Configuración' }]}>
       <div className="max-w-2xl mx-auto space-y-6">
-        <h1 className="text-2xl font-extrabold text-neutral-text-primary">Configuración</h1>
+        <PageTitle>Configuración</PageTitle>
         <ProfileSection user={user} />
         <PasswordSection hasPassword={user.hasPassword} />
         <EmailSection hasPassword={user.hasPassword} />

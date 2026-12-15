@@ -2,6 +2,7 @@ import { ReactNode, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Code2 } from 'lucide-react'
 import { ROUTES } from '@/lib/constants'
+import { PageTitle } from '@/components/ui'
 
 interface AuthLayoutProps {
   children: ReactNode
@@ -61,7 +62,7 @@ export function AuthLayout({ children, title, subtitle }: AuthLayoutProps) {
 
           <div className="bg-dot-grid shadow-elevation-3 rounded-none p-10 animate-fade-in-up">
             <div className="mb-6 text-center">
-              <h1 className="text-2xl font-extrabold text-neutral-text-primary">{title}</h1>
+              <PageTitle>{title}</PageTitle>
               {subtitle && (
                 <p className="mt-1.5 text-sm text-neutral-text-muted">{subtitle}</p>
               )}

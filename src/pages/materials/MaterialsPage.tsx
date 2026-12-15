@@ -22,6 +22,7 @@ import { usePaginationHandlers } from '@/hooks/usePaginationHandlers'
 import { cn } from '@/lib/utils'
 import { isGroupLeadOrAdmin } from '@/lib/permissions'
 import type { Material, MaterialListParams, MaterialStatus } from '@/types/material'
+import { PageTitle } from '@/components/ui'
 
 const PINNED_OPTIONS: { value: string; label: string }[] = [
   { value: 'all', label: 'Todos' },
@@ -240,7 +241,7 @@ export function MaterialsPage() {
         {/* Header */}
         <div className="flex items-start justify-between">
           <div>
-            <h1 className="text-2xl font-extrabold text-neutral-text-primary">Materiales</h1>
+            <PageTitle>Materiales</PageTitle>
             <p className="text-sm text-neutral-text-muted mt-1">Recursos y anuncios del grupo</p>
           </div>
           {isLead && (

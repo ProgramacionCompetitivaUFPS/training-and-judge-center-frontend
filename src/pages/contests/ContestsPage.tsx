@@ -192,7 +192,7 @@ function ContestCard({ contest, href, showStatus = false }: ContestCardProps) {
             {contest.isRegistered && (
               <span className="flex items-center gap-1 text-brand-primary">
                 <CheckCircle className="h-3.5 w-3.5" />
-                <span className="text-[10px] font-bold uppercase tracking-wider">
+                <span className="text-2xs font-bold uppercase tracking-wider">
                   {isActive ? 'Participando' : isFinished ? 'Participado' : 'Inscrito'}
                 </span>
               </span>

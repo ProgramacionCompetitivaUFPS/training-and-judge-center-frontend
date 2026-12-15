@@ -5,7 +5,7 @@ import { UsersRound, Plus, Mail, Check, X } from 'lucide-react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { AppLayout } from '@/components/layout'
-import { Button, Badge, Card, CardContent, CardHeader, CardTitle, Input } from '@/components/ui'
+import { Button, Badge, Card, CardContent, CardHeader, CardTitle, Input, PageTitle } from '@/components/ui'
 import {
   Dialog,
   DialogContent,
@@ -88,7 +88,7 @@ export function TeamsPage() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-neutral-text-primary">Mis Equipos</h1>
+            <PageTitle>Mis Equipos</PageTitle>
             <p className="text-sm text-neutral-text-muted mt-1">Gestiona tus equipos y responde invitaciones</p>
           </div>
           <Button variant="primary" onClick={() => setShowCreateDialog(true)}>

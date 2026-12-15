@@ -67,7 +67,7 @@ function TimeUnit({ value, label, light }: { value: number; label: string; light
         {String(value).padStart(2, '0')}
       </span>
       <span className={cn(
-        'text-[10px] font-bold uppercase tracking-widest mt-1',
+        'text-2xs font-bold uppercase tracking-widest mt-1',
         light ? 'text-white/60' : 'text-neutral-text-muted',
       )}>
         {label}
@@ -94,7 +94,7 @@ export function ContestCountdown({ targetTime, label, className, variant = 'defa
     return (
       <div className={cn('text-center', className)}>
         {label && (
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] mb-2 text-white/80">{label}</p>
+          <p className="text-2xs font-bold uppercase tracking-[0.2em] mb-2 text-white/80">{label}</p>
         )}
         <div className="flex items-center justify-center gap-2 md:gap-3">
           {days > 0 && (

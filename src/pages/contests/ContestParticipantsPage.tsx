@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { Search, Users } from 'lucide-react'
 import { AppLayout } from '@/components/layout'
-import { Card, CardContent } from '@/components/ui'
+import { Card, CardContent, PageTitle } from '@/components/ui'
 import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '@/components/ui'
 import { Input } from '@/components/ui'
 import { Skeleton } from '@/components/ui'
@@ -39,7 +39,7 @@ export function ContestParticipantsPage() {
     >
       <div className="space-y-4">
         <div className="flex items-center gap-3">
-          <h1 className="text-2xl font-extrabold text-neutral-text-primary">Participantes</h1>
+          <PageTitle>Participantes</PageTitle>
           {contest && <ContestStatusBadge status={contest.status} />}
         </div>
 

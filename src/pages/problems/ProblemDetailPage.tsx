@@ -7,6 +7,8 @@ import {
   DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator,
   UploadProgressBar,
   RotatingStatus,
+  PageTitle,
+  SectionLabel,
 } from '@/components/ui'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { CopyButton } from '@/components/features/CopyButton'
@@ -490,14 +492,14 @@ function ExampleCard({ sample, index }: Readonly<{ sample: { name: string; input
       <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-neutral-border">
         <div className="p-4">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-semibold text-neutral-text-muted uppercase tracking-wider">Entrada</span>
+            <SectionLabel as="span">Entrada</SectionLabel>
             <CopyButton text={sample.input} label={`Copiar entrada del ejemplo ${index + 1}`} />
           </div>
           <pre className="font-mono text-sm text-neutral-text-primary whitespace-pre bg-neutral-background rounded-md p-3 overflow-x-auto">{sample.input}</pre>
         </div>
         <div className="p-4">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-semibold text-neutral-text-muted uppercase tracking-wider">Salida</span>
+            <SectionLabel as="span">Salida</SectionLabel>
             <CopyButton text={sample.output} label={`Copiar salida del ejemplo ${index + 1}`} />
           </div>
           <pre className="font-mono text-sm text-neutral-text-primary whitespace-pre bg-neutral-background rounded-md p-3 overflow-x-auto">{sample.output}</pre>
@@ -675,11 +677,11 @@ function MetadataCard({ problem }: Readonly<{ problem: ProblemDetail }>) {
         <MetadataRow icon={HardDrive} label="Memoria" value={problem.memoryLimit ? `${problem.memoryLimit} MiB` : 'No definido'} />
         {problem.languageOverrides.length > 0 && (
           <div className="pt-2 mt-2 border-t border-neutral-border">
-            <p className="text-[10px] font-bold text-neutral-text-muted uppercase tracking-wider mb-2">Overrides por lenguaje</p>
+            <p className="text-2xs font-bold text-neutral-text-muted uppercase tracking-wider mb-2">Overrides por lenguaje</p>
             <div className="space-y-1.5">
               {problem.languageOverrides.map((lo) => (
                 <div key={lo.language} className="flex items-center justify-between text-xs">
-                  <Badge variant="outline" className="text-[10px] py-0">{lo.language}</Badge>
+                  <Badge variant="outline" className="text-2xs py-0">{lo.language}</Badge>
                   <span className="text-neutral-text-muted font-mono">
                     {[lo.timeLimit && `${lo.timeLimit}ms`, lo.memoryLimit && `${lo.memoryLimit}MiB`].filter(Boolean).join(' / ')}
                   </span>
@@ -705,7 +707,7 @@ function verdictBarColor(verdict: string) {
 function VerdictDistribution({ distribution, total }: Readonly<{ distribution: NonNullable<Statistics['verdictDistribution']>; total: number }>) {
   return (
     <div className="pt-3 border-t border-neutral-border">
-      <h4 className="text-[10px] font-bold text-neutral-text-muted uppercase tracking-wider mb-2">Veredictos</h4>
+      <h4 className="text-2xs font-bold text-neutral-text-muted uppercase tracking-wider mb-2">Veredictos</h4>
       <div className="space-y-1.5">
         {distribution.map((v) => {
           const config = SUBMISSION_STATUS_CONFIG[v.verdict as keyof typeof SUBMISSION_STATUS_CONFIG]
@@ -739,15 +741,15 @@ function StatsCard({ stats, uniqueUsers }: Readonly<{ stats: Statistics; uniqueU
         <div className="grid grid-cols-3 gap-2 text-center">
           <div>
             <div className="text-lg font-bold text-neutral-text-primary">{stats.totalSubmissions}</div>
-            <div className="text-[10px] text-neutral-text-muted">Envíos</div>
+            <div className="text-2xs text-neutral-text-muted">Envíos</div>
           </div>
           <div>
             <div className="text-lg font-bold text-neutral-text-primary">{uniqueUsers.attempted}</div>
-            <div className="text-[10px] text-neutral-text-muted">Intentaron</div>
+            <div className="text-2xs text-neutral-text-muted">Intentaron</div>
           </div>
           <div>
             <div className="text-lg font-bold text-status-success">{uniqueUsers.solved}</div>
-            <div className="text-[10px] text-neutral-text-muted">Resolvieron</div>
+            <div className="text-2xs text-neutral-text-muted">Resolvieron</div>
           </div>
         </div>
 
@@ -769,7 +771,7 @@ function StatsCard({ stats, uniqueUsers }: Readonly<{ stats: Statistics; uniqueU
         {/* Acceptance by language */}
         {stats.acceptanceRateByLanguage && (
           <div className="pt-3 border-t border-neutral-border">
-            <h4 className="text-[10px] font-bold text-neutral-text-muted uppercase tracking-wider mb-2">Por lenguaje</h4>
+            <h4 className="text-2xs font-bold text-neutral-text-muted uppercase tracking-wider mb-2">Por lenguaje</h4>
             <div className="space-y-2">
               {stats.acceptanceRateByLanguage.map((lang) => {
                 const rate = lang.usersAttempted > 0 ? percentOf(lang.usersAccepted, lang.usersAttempted) : 0
@@ -957,9 +959,9 @@ function ProblemTitle({ problem, route, isContestContext, canSeeManagement }: Re
   return (
     <div className="min-w-0">
       <div className="flex items-center gap-3 mb-1 flex-wrap">
-        <h1 className="text-2xl font-extrabold text-neutral-text-primary">
+        <PageTitle>
           {isContestContext && route.letter && `${route.letter.toUpperCase()}. `}{problem.title}
-        </h1>
+        </PageTitle>
         {!isContestContext && canSeeManagement && (
           <>
             <Badge variant={problem.status === 'PUBLISHED' ? 'success' : 'default'}>
@@ -1197,7 +1199,7 @@ function ProblemDetailView({ problem, slug, route, activeContest, contestGroup, 
           {tags.length > 0 && (
             <div className="flex items-center gap-2 flex-wrap">
               {tags.map((tag) => (
-                <Badge key={tag} variant="default" className="text-[10px]">{tag}</Badge>
+                <Badge key={tag} variant="default" className="text-2xs">{tag}</Badge>
               ))}
             </div>
           )}
@@ -1565,7 +1567,7 @@ function FilesManager({ problem, readOnly = false, testCasesWarning, autoUpload,
             </div>
           </div>
           {fileType === 'testCases' && testCasesWarning && (
-            <p className="text-xs text-status-warning flex items-center gap-1 pl-4 pb-1">
+            <p className="text-xs text-brand-accent-dark flex items-center gap-1 pl-4 pb-1">
               <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
               {testCasesWarning}
             </p>

@@ -174,7 +174,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                 {/* Problem pills */}
                 {activeContest.problems.length > 0 && (
                   <div className="px-1">
-                    <p className="text-[10px] font-semibold text-white uppercase tracking-widest mb-1.5">Problemas</p>
+                    <p className="text-2xs font-semibold text-white uppercase tracking-widest mb-1.5">Problemas</p>
                     <div className="flex flex-wrap gap-1.5">
                       {activeContest.problems.map((p) => {
                         const letter = problemLabel(p.position)

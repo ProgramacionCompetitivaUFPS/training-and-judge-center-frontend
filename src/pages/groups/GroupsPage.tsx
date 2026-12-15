@@ -24,7 +24,9 @@ import { useDebounce } from '@/hooks/useDebounce'
 import { usePaginationHandlers } from '@/hooks/usePaginationHandlers'
 import { cn } from '@/lib/utils'
 import { ROUTES, PATHS } from '@/lib/constants'
+import { getInitialColor } from '@/lib/initialColor'
 import type { GroupListParams, GroupListItem, MyGroupItem, MyGroupsParams } from '@/types/group'
+import { PageTitle } from '@/components/ui'
 
 const JOIN_POLICY_LABELS: Record<string, string> = {
   OPEN: 'Abierto',
@@ -75,22 +77,6 @@ const JOIN_POLICY_VARIANTS: Record<string, 'success' | 'warning' | 'default'> = 
   INVITE: 'default',
 }
 
-// Deterministic color from group name initial
-const INITIAL_COLORS = [
-  'bg-rose-50 text-rose-700',
-  'bg-amber-50 text-amber-700',
-  'bg-emerald-50 text-emerald-700',
-  'bg-indigo-50 text-indigo-700',
-  'bg-violet-50 text-violet-700',
-  'bg-cyan-50 text-cyan-700',
-  'bg-orange-50 text-orange-700',
-] as const
-
-function getInitialColor(name: string) {
-  const code = name.charCodeAt(0) || 0
-  return INITIAL_COLORS[code % INITIAL_COLORS.length]
-}
-
 export function GroupsPage() {
   const navigate = useNavigate()
   const { user } = useAuth()
@@ -137,7 +123,7 @@ export function GroupsPage() {
       <div className="space-y-6">
         <div className="flex items-start justify-between">
           <div>
-            <h1 className="text-2xl font-extrabold text-neutral-text-primary mb-1">Grupos</h1>
+            <PageTitle className="mb-1">Grupos</PageTitle>
             <p className="text-sm text-neutral-text-muted">Explora grupos de entrenamiento o gestiona los tuyos</p>
           </div>
           {isCoachOrAdmin && (
@@ -386,7 +372,7 @@ function GroupsTable({ groups }: GroupsTableProps) {
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
                         <span className="font-medium text-neutral-text-primary truncate">{group.name}</span>
-                        {group.isGlobal && <Badge variant="primary" className="text-[10px] py-0">Global</Badge>}
+                        {group.isGlobal && <Badge variant="primary" className="text-2xs py-0">Global</Badge>}
                       </div>
                       {group.description && (
                         <p className="text-xs text-neutral-text-muted truncate max-w-xs">{group.description}</p>
@@ -401,7 +387,7 @@ function GroupsTable({ groups }: GroupsTableProps) {
                   </span>
                 </TableCell>
                 <TableCell>
-                  <Badge variant={JOIN_POLICY_VARIANTS[group.joinPolicy] || 'default'} className="text-[10px]">
+                  <Badge variant={JOIN_POLICY_VARIANTS[group.joinPolicy] || 'default'} className="text-2xs">
                     {JOIN_POLICY_LABELS[group.joinPolicy]}
                   </Badge>
                 </TableCell>
@@ -410,7 +396,7 @@ function GroupsTable({ groups }: GroupsTableProps) {
                 </TableCell>
                 <TableCell>
                   {group.userRole ? (
-                    <Badge variant={group.userRole === 'LEAD' ? 'warning' : 'default'} className="text-[10px]">
+                    <Badge variant={group.userRole === 'LEAD' ? 'warning' : 'default'} className="text-2xs">
                       {group.userRole === 'LEAD' ? 'Líder' : 'Miembro'}
                     </Badge>
                   ) : (
@@ -465,7 +451,7 @@ function MyGroupsTable({ groups }: MyGroupsTableProps) {
                   </RowLink>
                 </TableCell>
                 <TableCell>
-                  <Badge variant={group.myRole === 'LEAD' ? 'warning' : 'default'} className="text-[10px]">
+                  <Badge variant={group.myRole === 'LEAD' ? 'warning' : 'default'} className="text-2xs">
                     {group.myRole === 'LEAD' ? 'Líder' : 'Miembro'}
                   </Badge>
                 </TableCell>

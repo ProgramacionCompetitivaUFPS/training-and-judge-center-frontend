@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useParams, useSearchParams, Link } from 'react-router-dom'
 import { Clock, UsersRound, Search } from 'lucide-react'
 import { AppLayout } from '@/components/layout'
-import { Badge, Card, CardContent, Input } from '@/components/ui'
+import { Badge, Card, CardContent, Input, PageTitle } from '@/components/ui'
 import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '@/components/ui'
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui'
 import { Skeleton } from '@/components/ui'
@@ -94,7 +94,7 @@ export function ContestSubmissionsPage() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <h1 className="text-2xl font-extrabold text-neutral-text-primary">Envíos</h1>
+            <PageTitle>Envíos</PageTitle>
             {contest && <ContestStatusBadge status={contest.status} />}
           </div>
           {contest?.status === 'ACTIVE' && contest.endTime && (
@@ -178,7 +178,7 @@ export function ContestSubmissionsPage() {
         )}
 
         {data?.contest.inFreeze && (
-          <div className="bg-status-warning/10 border border-status-warning/30 rounded-md p-3 text-sm text-status-warning">
+          <div className="bg-status-warning/10 border border-status-warning/30 rounded-md p-3 text-sm text-brand-accent-dark">
             La competencia está en periodo de congelamiento (freeze): algunos envíos muestran su veredicto como pendiente.
           </div>
         )}

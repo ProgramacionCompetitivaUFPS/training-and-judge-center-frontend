@@ -63,6 +63,7 @@ import { useDebounce } from '@/hooks/useDebounce'
 import { usePaginationHandlers } from '@/hooks/usePaginationHandlers'
 import { cn, pluralize } from '@/lib/utils'
 import { ROUTES, PATHS } from '@/lib/constants'
+import { getInitialColor } from '@/lib/initialColor'
 import { formatDuration } from '@/lib/utils'
 import { ApiClientError, isNotFoundError } from '@/lib/errors'
 import { ErrorPage } from '@/pages/errors/ErrorPage'
@@ -93,22 +94,6 @@ type MaterialsData = NonNullable<ReturnType<typeof useMaterials>['data']>
 type ContestsData = NonNullable<ReturnType<typeof useContests>['data']>
 type MyJoinRequest = ReturnType<typeof useMyJoinRequest>['data']
 type PageQuery = { page: number; limit: number }
-
-// Deterministic color from name initial
-const INITIAL_COLORS = [
-  'bg-rose-50 text-rose-700',
-  'bg-amber-50 text-amber-700',
-  'bg-emerald-50 text-emerald-700',
-  'bg-indigo-50 text-indigo-700',
-  'bg-violet-50 text-violet-700',
-  'bg-cyan-50 text-cyan-700',
-  'bg-orange-50 text-orange-700',
-] as const
-
-function getInitialColor(name: string) {
-  const code = name.charCodeAt(0) || 0
-  return INITIAL_COLORS[code % INITIAL_COLORS.length]
-}
 
 const POLICY_LABELS: Record<string, string> = { OPEN: 'Abierto', REQUEST: 'Solicitud', INVITE: 'Invitación' }
 
@@ -593,7 +578,7 @@ function LeadsCard({ leads }: Readonly<{ leads: GroupData['leads'] }>) {
                 <p className="font-medium text-sm text-neutral-text-primary">{l.name}</p>
                 <p className="text-xs text-neutral-text-muted">@{l.nickname}</p>
               </RowLink>
-              <Badge variant="warning" className="ml-auto text-[10px]">Líder</Badge>
+              <Badge variant="warning" className="ml-auto text-2xs">Líder</Badge>
             </div>
           ))}
         </div>
@@ -1026,7 +1011,7 @@ function JoinRequestDialog({ groupId, open, onOpenChange, previousRequest, form 
           <DialogDescription>Puedes agregar un mensaje opcional para los líderes del grupo.</DialogDescription>
         </DialogHeader>
         {previousRequest?.status === 'REJECTED' && (
-          <div className="bg-status-warning/10 border border-status-warning/30 rounded-md p-3 text-sm text-status-warning">
+          <div className="bg-status-warning/10 border border-status-warning/30 rounded-md p-3 text-sm text-brand-accent-dark">
             Tu solicitud anterior a este grupo fue rechazada
             {previousRequest.createdAt && ` el ${formatDate(previousRequest.createdAt)}`}.
             Puedes intentarlo de nuevo.

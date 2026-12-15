@@ -2,7 +2,7 @@ import React, { Suspense, useState, useRef, useMemo, useEffect, useCallback } fr
 import { useParams, useSearchParams, Link } from 'react-router-dom'
 import { Send, Upload, FileText, Clock, HardDrive, Lightbulb, UploadIcon, X } from 'lucide-react'
 import { AppLayout } from '@/components/layout'
-import { Button, Card, CardContent, CardHeader, CardTitle, Badge } from '@/components/ui'
+import { Button, Card, CardContent, CardHeader, CardTitle, Badge, PageTitle, SectionLabel } from '@/components/ui'
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/Select'
 import { SearchSelect } from '@/components/ui/SearchSelect'
 import { SubmissionStatusBadge } from '@/components/features/SubmissionStatusBadge'
@@ -317,7 +317,7 @@ function LimitRow({ icon, text, hasOverride }: Readonly<{ icon: React.ReactNode;
     <div className="flex items-center gap-2 text-sm">
       {icon}
       <span className="text-neutral-text-primary">{text}</span>
-      {hasOverride && <Badge variant="outline" className="text-[10px] py-0">override</Badge>}
+      {hasOverride && <Badge variant="outline" className="text-2xs py-0">override</Badge>}
     </div>
   )
 }
@@ -330,7 +330,7 @@ function ProblemLimits({ problem, judgedAs }: Readonly<{ problem: ProblemDetailD
   return (
     <Card>
       <CardContent className="pt-5 space-y-3">
-        <p className="text-xs font-semibold text-neutral-text-muted uppercase tracking-wider">Límites del problema</p>
+        <SectionLabel>Límites del problema</SectionLabel>
         <LimitRow
           icon={<Clock className="h-4 w-4 text-neutral-text-muted" />}
           text={time ? `${time} ms` : 'No definido'}
@@ -715,7 +715,7 @@ export function SubmitSolutionPage() {
   return (
     <AppLayout breadcrumbs={breadcrumbs}>
       <div className="space-y-6">
-        <h1 className="text-2xl font-semibold text-neutral-text-primary">Enviar solución</h1>
+        <PageTitle>Enviar solución</PageTitle>
 
         {/* Main grid: left panel (selectors) + right panel (code area) */}
         <div className="grid grid-cols-1 lg:grid-cols-[340px_1fr] gap-6">
@@ -779,7 +779,7 @@ export function SubmitSolutionPage() {
               <CardContent className="pt-5 space-y-2">
                 <div className="flex items-center gap-2 mb-1">
                   <Lightbulb className="h-4 w-4 text-status-warning" />
-                  <p className="text-xs font-semibold text-neutral-text-muted uppercase tracking-wider">Consejos</p>
+                  <SectionLabel>Consejos</SectionLabel>
                 </div>
                 <ul className="text-sm text-neutral-text-muted space-y-1.5 list-disc list-inside">
                   <li>Puedes pegar tu código directamente o cargar un archivo</li>

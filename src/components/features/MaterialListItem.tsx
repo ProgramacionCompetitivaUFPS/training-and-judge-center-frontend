@@ -44,10 +44,10 @@ export function MaterialListItem({ material, href, showPreview = false }: Materi
           {material.tags.length > 0 && (
             <div className="flex items-center gap-1">
               {material.tags.slice(0, 3).map((tag) => (
-                <Badge key={tag} variant="default" className="text-[10px]">{tag}</Badge>
+                <Badge key={tag} variant="default" className="text-2xs">{tag}</Badge>
               ))}
               {material.tags.length > 3 && (
-                <span className="text-[10px] text-neutral-text-muted font-medium">+{material.tags.length - 3}</span>
+                <span className="text-2xs text-neutral-text-muted font-medium">+{material.tags.length - 3}</span>
               )}
             </div>
           )}

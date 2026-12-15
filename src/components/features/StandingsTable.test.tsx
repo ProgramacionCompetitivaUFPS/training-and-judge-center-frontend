@@ -230,7 +230,7 @@ describe('StandingsTable con post-competencia', () => {
 
     // Act / Assert
     expect(within(row).getByText('—')).toBeInTheDocument()
-    expect(within(row).getByText('+2')).toHaveClass('text-brand-accent')
+    expect(within(row).getByText('+2')).toHaveClass('text-brand-accent-dark')
     expect(row).not.toHaveTextContent(/\d{2}:\d{2}/)
   })
 
